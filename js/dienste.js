@@ -190,6 +190,7 @@ function ausbilderAuswahlAufbauen(gewaehlt) {
 function dienstFormularZuruecksetzen() {
   feld("dienst-formular").reset();
   feld("dienst-id").value = "";
+  feld("dienst-termin-id").value = "";
   feld("dienst-datum").value = heuteAlsText();
   feld("dienst-formular-titel").textContent = "Neuer Dienst";
   feld("dienst-abbrechen").hidden = true;
@@ -205,6 +206,7 @@ function dienstBearbeiten(id) {
   if (!d) return;
 
   feld("dienst-id").value = d.id;
+  feld("dienst-termin-id").value = d.terminId || "";
   feld("dienst-datum").value = d.datum;
   feld("dienst-beginn").value = d.beginn;
   feld("dienst-ende").value = d.ende;
@@ -261,7 +263,8 @@ feld("dienst-formular").addEventListener("submit", function (ereignis) {
     ort: auswahlWert("dienst-ort"),
     ausbilder: angehakteAusbilder(),
     bemerkung: feld("dienst-bemerkung").value.trim(),
-    anwesend: angehakteIds().concat(alteGeloeschte)
+    anwesend: angehakteIds().concat(alteGeloeschte),
+    terminId: feld("dienst-termin-id").value   // leer, wenn nicht aus dem Jahresplan
   };
 
   if (dauerInMinuten(dienst.beginn, dienst.ende) === 0 && dienst.beginn && dienst.ende) {
@@ -308,3 +311,24 @@ function diensteAktualisieren() {
 // Beim Start einmal alles anzeigen.
 dienstFormularZuruecksetzen();
 diensteAnzeigen();
+
+// Wird vom Jahresplan aufgerufen ("Ins Dienstbuch"): wechselt zu den
+// Diensten und füllt das Formular mit den Angaben aus dem Termin vor.
+function dienstAusTermin(terminId) {
+  const t = datenLaden().termine.find(function (x) { return x.id === terminId; });
+  if (!t) return;
+
+  bereichZeigen("dienste");
+  dienstFormularZuruecksetzen();
+
+  feld("dienst-termin-id").value = t.id;
+  feld("dienst-datum").value = t.datum;
+  // "Dienst" ist kein richtiges Thema, dann bleibt das Feld zum Ausfüllen leer.
+  feld("dienst-thema").value = t.titel === "Dienst" ? "" : t.titel;
+  feld("dienst-bemerkung").value = t.notiz || "";
+
+  feld("dienst-formular-titel").textContent = "Dienst aus dem Jahresplan eintragen";
+  feld("dienst-abbrechen").hidden = false;
+  feld("dienst-formular-titel").scrollIntoView({ behavior: "smooth" });
+  feld("dienst-thema").focus();
+}

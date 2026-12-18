@@ -651,3 +651,16 @@ dialog input::placeholder {
     font-size: 16px;
   }
 }
+
+/* Knopf "✓ Im Dienstbuch": zeigt, dass der Termin schon eingetragen ist */
+.knopf-erledigt {
+  color: #57ab5a;
+  border-color: #57ab5a;
+  background: transparent;
+}
+
+/* Termin-Knöpfe dürfen auf schmalen Bildschirmen untereinander stehen */
+.termin-knoepfe {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

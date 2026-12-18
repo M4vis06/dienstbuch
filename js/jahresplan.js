@@ -72,7 +72,8 @@ function notizSpeichern(id, text) {
 }
 
 // Baut die Anzeige für einen einzelnen Termin.
-function terminKarte(t, istNaechster) {
+// "dienst" ist der Dienst im Dienstbuch, der aus diesem Termin entstanden ist (oder undefined).
+function terminKarte(t, istNaechster, dienst) {
   const heute = heuteAlsText();
   const karte = document.createElement("div");
   karte.className = "termin";
@@ -125,6 +126,25 @@ function terminKarte(t, istNaechster) {
   const knoepfe = document.createElement("div");
   knoepfe.className = "termin-knoepfe";
 
+  // Ab dem Tag des Termins: Knopf, um ihn ins Dienstbuch einzutragen.
+  // Ist er schon eingetragen, öffnet der Knopf den Dienst zum Bearbeiten.
+  if (dienst) {
+    const eingetragen = document.createElement("button");
+    eingetragen.className = "knopf-klein knopf-erledigt";
+    eingetragen.textContent = "✓ Im Dienstbuch";
+    eingetragen.addEventListener("click", function () {
+      bereichZeigen("dienste");
+      dienstBearbeiten(dienst.id);
+    });
+    knoepfe.appendChild(eingetragen);
+  } else if (t.datum <= heute && !t.faelltAus) {
+    const eintragen = document.createElement("button");
+    eintragen.className = "knopf-klein knopf-haupt";
+    eintragen.textContent = "Ins Dienstbuch";
+    eintragen.addEventListener("click", function () { dienstAusTermin(t.id); });
+    knoepfe.appendChild(eintragen);
+  }
+
   const bearbeiten = document.createElement("button");
   bearbeiten.className = "knopf-klein";
   bearbeiten.textContent = "Bearbeiten";
@@ -150,6 +170,7 @@ function jahresplanAnzeigen() {
   const jahr = feld("jahresplan-jahr").value;
   const heute = heuteAlsText();
 
+  const dienste = datenLaden().dienste;
   const termine = datenLaden().termine
     .filter(function (t) { return t.datum.startsWith(jahr); })
     .sort(function (a, b) { return a.datum.localeCompare(b.datum); });
@@ -175,7 +196,9 @@ function jahresplanAnzeigen() {
     liste.appendChild(ueberschrift);
 
     imMonat.forEach(function (t) {
-      liste.appendChild(terminKarte(t, naechster && t.id === naechster.id));
+      // Gibt es schon einen Dienst zu diesem Termin?
+      const dienst = dienste.find(function (d) { return d.terminId === t.id; });
+      liste.appendChild(terminKarte(t, naechster && t.id === naechster.id, dienst));
     });
   });
 }
