@@ -15,7 +15,7 @@ Immer denselben Browser benutzen, denn die Daten liegen im Speicher dieses Brows
 | `index.html` | Inhalt und Aufbau der Seite (Überschriften, Knöpfe, Bereiche) |
 | `css/style.css` | Aussehen im Dark Mode (Farben, Schriften, Abstände) |
 | `js/hilfen.js` | Kleine Helfer, die mehrere Dateien brauchen (z. B. Datum auf Deutsch) |
-| `js/datumsfeld.js` | Datum am Computer schnell tippen (15122026 wird 15.12.2026) |
+| `js/datumsfeld.js` | Datum und Uhrzeit am Computer schnell tippen (15122026 wird 15.12.2026, 1700 wird 17:00) |
 | `js/speicher.js` | Daten im Browser speichern und laden, Backup Export/Import |
 | `js/mitglieder.js` | Mitglieder anzeigen und in der Verwaltung pflegen |
 | `js/ausbilder.js` | Ausbilder in der Verwaltung pflegen |
