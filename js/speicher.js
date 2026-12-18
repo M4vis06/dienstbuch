@@ -21,7 +21,8 @@ function leereDaten() {
     mitglieder: [], // Liste der Mitglieder
     ausbilder: [],  // Liste der Ausbilder
     dienste: [],    // Liste der Dienste
-    termine: []     // Jahresplan: geplante Termine mit Notizen
+    termine: [],    // Jahresplan: geplante Termine mit Notizen
+    kleidung: []    // Kleiderkammer: angeforderte Kleidung
   };
 }
 
@@ -37,6 +38,9 @@ function datenLaden() {
   // Dann ergänzen wir leere Listen, damit nichts kaputtgeht.
   if (!Array.isArray(daten.ausbilder)) {
     daten.ausbilder = [];
+  }
+  if (!Array.isArray(daten.kleidung)) {
+    daten.kleidung = [];
   }
   if (!Array.isArray(daten.termine)) {
     daten.termine = [];

@@ -134,6 +134,13 @@ function profilZeile(m) {
   groessen.appendChild(meldung);
   zelle.appendChild(groessen);
 
+  // ----- Kleiderkammer: Kleidung anfordern und abhaken (kleiderkammer.js) -----
+  zelle.appendChild(kleidungImProfil(m, {
+    hose: hose.eingabe,
+    jacke: jacke.eingabe,
+    handschuhe: handschuhe.eingabe
+  }));
+
   return zeile;
 }
 

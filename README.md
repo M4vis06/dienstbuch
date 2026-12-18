@@ -22,6 +22,7 @@ Immer denselben Browser benutzen, denn die Daten liegen im Speicher dieses Brows
 | `js/dienste.js` | Dienstbuch: Dienste eintragen, Anwesenheit abhaken, bearbeiten (löschen in der Verwaltung) |
 | `js/auswertung.js` | Auswertung: Kennzahlen, Anwesenheit pro Mitglied, Dienste nach Art |
 | `js/jahresplan.js` | Jahresplan: Termine nach Monaten, Notizen, Termine aus Datei laden |
+| `js/kleiderkammer.js` | Kleidung im Profil anfordern, abhaken, Bestellliste |
 | `js/supabase.js` | Fertige Hilfsbibliothek von Supabase (Version 2.120.1), nicht selbst ändern |
 | `js/cloud.js` | Anmeldung und Abgleich mit der Online-Datenbank, Offline-Kopie |
 | `js/verwaltung.js` | Bereich Verwaltung öffnen/schließen (nur Jugendwart) |

@@ -31,9 +31,12 @@ const SPALTEN = {
   ausbilder: ["id", "vorname", "nachname", "funktion", "telefon"],
   dienste: ["id", "datum", "beginn", "ende", "art", "thema", "ort", "ausbilder",
             "bemerkung", "anwesend", "terminId"],
-  termine: ["id", "datum", "bis", "beginn", "ende", "titel", "faelltAus", "notiz"]
+  termine: ["id", "datum", "bis", "beginn", "ende", "titel", "faelltAus", "notiz"],
+  kleidung: ["id", "mitgliedId", "artikel", "groesse", "bemerkung", "angefordertAm",
+             "erledigt", "ausgegebenAm"]
 };
 const TABELLEN = Object.keys(SPALTEN);
+const FEHLENDE_TABELLEN = {}; // Tabellen, die in der Datenbank noch nicht angelegt sind
 
 const STAND_SCHLUESSEL = "jf-cloud-stand";          // letzter bekannter Stand der Cloud
 const AUSSTEHEND_SCHLUESSEL = "jf-cloud-ausstehend"; // "1" = noch nicht alles gesendet
@@ -121,6 +124,7 @@ async function cloudAbgleichen() {
     const stand = standLaden();
 
     for (const tabelle of TABELLEN) {
+      if (FEHLENDE_TABELLEN[tabelle]) continue;
       // Bisheriger Cloud-Stand als Nachschlagewerk: id -> Zeile
       const alt = {};
       (stand[tabelle] || []).forEach(function (z) { alt[z.id] = z; });
@@ -191,7 +195,10 @@ async function cloudHolen() {
   const daten = leereDaten();
   for (const tabelle of TABELLEN) {
     const { data, error } = await wolke.from(tabelle).select("*");
+    // Tabelle gibt es in der Datenbank (noch) nicht: überspringen.
+    if (error && error.code === "PGRST205") { FEHLENDE_TABELLEN[tabelle] = true; continue; }
     if (error) throw error;
+    delete FEHLENDE_TABELLEN[tabelle];
     // Nur die Felder der App behalten (z. B. ohne "geaendert_am").
     daten[tabelle] = data.map(function (zeile) { return zeileFuer(tabelle, zeile); });
   }

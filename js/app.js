@@ -30,6 +30,10 @@ function bereichZeigen(name) {
     jahresplanAnzeigen();
   }
 
+  if (name === "kleiderkammer") {
+    kleiderkammerAnzeigen();
+  }
+
   // Beim Wechsel zur Auswertung: mit den aktuellen Daten neu rechnen.
   if (name === "auswertung") {
     auswertungAnzeigen();

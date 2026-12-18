@@ -719,3 +719,50 @@ body.gesperrt > .fuss {
   border-radius: 10px;
   padding: 1.5rem;
 }
+
+/* ===== Kleiderkammer ===== */
+
+/* Teil im Mitgliederprofil */
+.profil-kleidung {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rand);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+/* Ausgegebene Teile: blass und durchgestrichen */
+.kleidung-eintrag.erledigt,
+#kleidung-zeilen tr.erledigt td {
+  color: var(--text-leise);
+}
+.kleidung-eintrag.erledigt {
+  text-decoration: line-through;
+}
+
+/* Kleines Formular "Kleidung anfordern" */
+.kleidung-formular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 0.75rem;
+}
+.kleidung-formular label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: var(--text-leise);
+  gap: 0.2rem;
+}
+.kleidung-formular input,
+.kleidung-formular select {
+  width: 9rem;
+}
+
+/* Bestellliste */
+.bestellliste {
+  margin: 0.25rem 0 0 1.25rem;
+  line-height: 1.7;
+}

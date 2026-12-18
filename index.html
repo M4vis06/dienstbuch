@@ -69,6 +69,7 @@
       <button class="nav-knopf aktiv" data-bereich="mitglieder">Mitglieder</button>
       <button class="nav-knopf" data-bereich="dienste">Dienste</button>
       <button class="nav-knopf" data-bereich="jahresplan">Jahresplan</button>
+      <button class="nav-knopf" data-bereich="kleiderkammer">Kleiderkammer</button>
       <button class="nav-knopf" data-bereich="auswertung">Auswertung</button>
       <!-- Dieser Knopf erscheint erst, wenn die Verwaltung mit der PIN entsperrt ist -->
       <button class="nav-knopf" data-bereich="verwaltung" id="nav-verwaltung" hidden>Verwaltung</button>
@@ -247,6 +248,31 @@
           <input type="file" id="termine-datei" accept=".json,application/json" hidden>
         </label>
       </p>
+    </section>
+
+    <!-- Kleiderkammer: offene Kleidungs-Anfragen und Bestellliste -->
+    <section id="kleiderkammer" class="bereich" hidden>
+      <div class="kopf-zeile">
+        <h2>Kleiderkammer</h2>
+        <label class="haken">
+          <input type="checkbox" id="kleidung-alle"> Ausgegebene auch zeigen
+        </label>
+      </div>
+      <p class="leise">Kleidung forderst du im Profil eines Mitglieds an (auf den Namen klicken).</p>
+
+      <h3>Bestellliste</h3>
+      <p id="kleidung-leer" class="leise">Zurzeit wird nichts gebraucht.</p>
+      <ul id="kleidung-bestellung" class="bestellliste"></ul>
+
+      <table id="kleidung-tabelle" class="tabelle abstand-oben" hidden>
+        <thead>
+          <tr>
+            <th title="Ausgegeben">✓</th><th>Name</th><th>Was</th><th>Größe</th>
+            <th>Angefordert</th><th>Ausgegeben</th><th>Bemerkung</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="kleidung-zeilen"></tbody>
+      </table>
     </section>
 
     <!-- Bereich 3: Auswertung -->
@@ -472,6 +498,7 @@
   <script src="js/dienste.js"></script>
   <script src="js/auswertung.js"></script>
   <script src="js/jahresplan.js"></script>
+  <script src="js/kleiderkammer.js"></script>
   <script src="js/cloud.js"></script>
   <script src="js/verwaltung.js"></script>
   <script src="js/app.js"></script>
