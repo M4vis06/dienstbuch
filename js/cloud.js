@@ -38,6 +38,7 @@ const TABELLEN = Object.keys(SPALTEN);
 const STAND_SCHLUESSEL = "jf-cloud-stand";          // letzter bekannter Stand der Cloud
 const AUSSTEHEND_SCHLUESSEL = "jf-cloud-ausstehend"; // "1" = noch nicht alles gesendet
 const NUTZER_SCHLUESSEL = "jf-nutzer";               // Name und Rolle, für offline
+const VOR_CLOUD_SCHLUESSEL = "jf-dienstbuch-vor-cloud"; // Gerätedaten von vor der Cloud
 
 // Steht im Link aus einer Einladungs- oder "Passwort vergessen"-Mail.
 // Muss gelesen werden, bevor Supabase die Adresse aufräumt.
@@ -208,13 +209,23 @@ async function cloudNeuLaden() {
     cloudStatus("Lädt …", "");
     const daten = await cloudHolen();
 
-    // Allererste Anmeldung auf diesem Gerät?
-    if (!standLaden()) {
-      const lokal = datenLaden();
-      const lokalAnzahl = TABELLEN.reduce(function (s, t) { return s + lokal[t].length; }, 0);
-      const cloudAnzahl = TABELLEN.reduce(function (s, t) { return s + daten[t].length; }, 0);
+    const anzahl = function (d) {
+      return TABELLEN.reduce(function (s, t) { return s + d[t].length; }, 0);
+    };
 
-      if (cloudAnzahl === 0 && lokalAnzahl > 0 && istAdmin() && confirm(
+    // Allererste Anmeldung auf diesem Gerät: Die Daten, die schon auf dem
+    // Gerät liegen, als Sicherheitskopie aufheben, bevor die Cloud-Daten
+    // sie ersetzen. So geht nie etwas verloren.
+    if (!standLaden() && anzahl(datenLaden()) > 0 && !localStorage.getItem(VOR_CLOUD_SCHLUESSEL)) {
+      localStorage.setItem(VOR_CLOUD_SCHLUESSEL, localStorage.getItem(SPEICHER_SCHLUESSEL));
+    }
+
+    // Cloud leer, aber Gerätedaten von früher vorhanden: Admin fragen.
+    const vorher = localStorage.getItem(VOR_CLOUD_SCHLUESSEL);
+    if (vorher && anzahl(daten) === 0 && istAdmin()) {
+      localStorage.setItem(SPEICHER_SCHLUESSEL, vorher);
+      const lokal = datenLaden();
+      if (confirm(
           "Die Cloud ist noch leer. Auf diesem Gerät sind " +
           lokal.mitglieder.length + " Mitglieder, " + lokal.dienste.length +
           " Dienste und " + lokal.termine.length + " Termine gespeichert.\n\n" +
@@ -222,6 +233,8 @@ async function cloudNeuLaden() {
         standSpeichern(leereDaten());       // Cloud-Stand: leer
         localStorage.setItem(AUSSTEHEND_SCHLUESSEL, "1");
         await cloudAbgleichen();             // alles hochladen
+        localStorage.removeItem(VOR_CLOUD_SCHLUESSEL);
+        allesNeuZeichnen();
         return;
       }
     }
