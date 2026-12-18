@@ -25,6 +25,11 @@ function bereichZeigen(name) {
     diensteAktualisieren();
   }
 
+  // Beim Wechsel zur Auswertung: mit den aktuellen Daten neu rechnen.
+  if (name === "auswertung") {
+    auswertungAnzeigen();
+  }
+
   // Merken, welcher Bereich offen war (für das nächste Öffnen).
   // Die Verwaltung merken wir uns nicht, sie ist nach dem Neuladen gesperrt.
   if (name !== "verwaltung") {

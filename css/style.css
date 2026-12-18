@@ -243,6 +243,59 @@ button:hover,
   text-align: right;
 }
 
+/* ---------- Auswertung ---------- */
+
+/* Die Jahresauswahl rechts neben der Überschrift */
+.zeitraum {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-leise);
+  font-size: 0.9rem;
+}
+
+/* Drei Kacheln nebeneinander (auf schmalen Bildschirmen untereinander) */
+.kacheln {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.kachel {
+  background: var(--flaeche-hell);
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.kachel-zahl {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--rot);
+}
+
+.kachel-text {
+  color: var(--text-leise);
+  font-size: 0.9rem;
+}
+
+/* Fortschrittsbalken für die Anwesenheit in Prozent */
+.balken {
+  display: inline-block;
+  vertical-align: middle;
+  width: 120px;
+  height: 8px;
+  background: var(--flaeche-hell);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.balken-fuellung {
+  height: 100%;
+  background: var(--rot);
+}
+
 /* ---------- Verwaltung ---------- */
 
 /* Überschrift links, Knöpfe rechts in einer Zeile */

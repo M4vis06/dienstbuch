@@ -18,7 +18,8 @@ Immer denselben Browser benutzen, denn die Daten liegen im Speicher dieses Brows
 | `js/speicher.js` | Daten im Browser speichern und laden, Backup Export/Import |
 | `js/mitglieder.js` | Mitglieder anzeigen und in der Verwaltung pflegen |
 | `js/ausbilder.js` | Ausbilder in der Verwaltung pflegen |
-| `js/dienste.js` | Dienstbuch: Dienste eintragen, Anwesenheit abhaken, bearbeiten, löschen |
+| `js/dienste.js` | Dienstbuch: Dienste eintragen, Anwesenheit abhaken, bearbeiten (löschen in der Verwaltung) |
+| `js/auswertung.js` | Auswertung: Kennzahlen, Anwesenheit pro Mitglied, Dienste nach Art |
 | `js/verwaltung.js` | PIN-Sperre für den Bereich Verwaltung |
 | `js/app.js` | Steuerung: was beim Klicken passiert, z. B. Bereich wechseln |
 | `.gitignore` | Sagt Git, welche Dateien es ignorieren soll |
@@ -26,8 +27,8 @@ Immer denselben Browser benutzen, denn die Daten liegen im Speicher dieses Brows
 ## Verwaltung (mit PIN)
 
 Unten rechts ist ein kleines Schloss. Beim ersten Klick legst du eine PIN fest,
-danach fragt es jedes Mal danach. In der Verwaltung pflegst du Mitglieder und
-Ausbilder und kannst ein Backup einspielen. Nach dem Neuladen ist sie wieder gesperrt.
+danach fragt es jedes Mal danach. In der Verwaltung pflegst du Mitglieder und Ausbilder, löschst Dienste
+und kannst ein Backup einspielen. Nach dem Neuladen ist sie wieder gesperrt.
 
 Die PIN ist ein Sichtschutz, kein echter Schutz: Wer sich auskennt, kommt
 im Browser auch ohne PIN an die Daten.

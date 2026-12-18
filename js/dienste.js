@@ -72,7 +72,8 @@ function anwesenheitAufbauen(angehakt) {
   anwesendZaehlen();
 }
 
-// Zeichnet die Tabelle mit allen Diensten neu (neueste zuerst).
+// Zeichnet beide Dienst-Tabellen neu (neueste zuerst):
+// im Bereich "Dienste" mit "Bearbeiten", in der Verwaltung mit "Löschen".
 function diensteAnzeigen() {
   const daten = datenLaden();
 
@@ -89,54 +90,40 @@ function diensteAnzeigen() {
   feld("dienste-anzahl").textContent = liste.length;
   feld("dienste-leer").hidden = liste.length > 0;
   feld("dienste-tabelle").hidden = liste.length === 0;
+  feld("verwaltung-dienste-leer").hidden = liste.length > 0;
+  feld("verwaltung-dienste-tabelle").hidden = liste.length === 0;
 
-  const tbody = feld("dienste-zeilen");
-  tbody.innerHTML = "";
+  const ansicht = feld("dienste-zeilen");
+  const verwaltung = feld("verwaltung-dienste-zeilen");
+  ansicht.innerHTML = "";
+  verwaltung.innerHTML = "";
 
   liste.forEach(function (d) {
-    const zeile = document.createElement("tr");
-
-    [
+    // Bereich "Dienste": nur Bearbeiten
+    const zeile = tabellenZeile([
       datumDeutsch(d.datum),
       d.art,
       d.thema,
       dauerText(dauerInMinuten(d.beginn, d.ende)),
       d.anwesend.length
-    ].forEach(function (inhalt) {
-      const zelle = document.createElement("td");
-      zelle.textContent = inhalt;
-      zeile.appendChild(zelle);
-    });
+    ], [
+      { text: "Bearbeiten", beiKlick: function () { dienstBearbeiten(d.id); } }
+    ]);
 
     // Fährt man mit der Maus über die Anzahl, erscheinen die Namen.
-    const anwesendZelle = zeile.children[4];
-    anwesendZelle.title = d.anwesend
+    zeile.children[4].title = d.anwesend
       .map(function (id) { return namen[id] || "(gelöschtes Mitglied)"; })
       .join(", ");
+    ansicht.appendChild(zeile);
 
-    const aktionen = document.createElement("td");
-    aktionen.className = "aktionen";
-
-    const bearbeiten = document.createElement("button");
-    bearbeiten.textContent = "Bearbeiten";
-    bearbeiten.className = "knopf-klein";
-    bearbeiten.addEventListener("click", function () {
-      dienstBearbeiten(d.id);
-    });
-
-    const loeschen = document.createElement("button");
-    loeschen.textContent = "Löschen";
-    loeschen.className = "knopf-klein";
-    loeschen.addEventListener("click", function () {
-      dienstLoeschen(d.id);
-    });
-
-    aktionen.appendChild(bearbeiten);
-    aktionen.append(" ");
-    aktionen.appendChild(loeschen);
-    zeile.appendChild(aktionen);
-
-    tbody.appendChild(zeile);
+    // Verwaltung: nur Löschen
+    verwaltung.appendChild(tabellenZeile([
+      datumDeutsch(d.datum),
+      d.thema,
+      d.anwesend.length
+    ], [
+      { text: "Löschen", beiKlick: function () { dienstLoeschen(d.id); } }
+    ]));
   });
 }
 

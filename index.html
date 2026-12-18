@@ -127,8 +127,56 @@
 
     <!-- Bereich 3: Auswertung -->
     <section id="auswertung" class="bereich" hidden>
-      <h2>Auswertung</h2>
-      <p>Hier sehen wir später, wer wie oft bei den Diensten war.</p>
+      <div class="kopf-zeile">
+        <h2>Auswertung</h2>
+        <label class="zeitraum">Zeitraum
+          <!-- Die Jahre füllt js/auswertung.js aus den eingetragenen Diensten -->
+          <select id="auswertung-jahr"></select>
+        </label>
+      </div>
+
+      <!-- Drei Kennzahlen als Kacheln -->
+      <div class="kacheln">
+        <div class="kachel">
+          <div class="kachel-zahl" id="kennzahl-dienste">0</div>
+          <div class="kachel-text">Dienste</div>
+        </div>
+        <div class="kachel">
+          <div class="kachel-zahl" id="kennzahl-stunden">0</div>
+          <div class="kachel-text">Stunden Ausbildung</div>
+        </div>
+        <div class="kachel">
+          <div class="kachel-zahl" id="kennzahl-schnitt">0</div>
+          <div class="kachel-text">Anwesende im Schnitt</div>
+        </div>
+      </div>
+
+      <h3>Anwesenheit pro Mitglied</h3>
+      <p class="leise">Gezählt werden nur Dienste ab dem Eintrittsdatum des Mitglieds.</p>
+      <p id="auswertung-leer" class="leise">Für diesen Zeitraum gibt es noch keine Dienste.</p>
+      <table id="auswertung-tabelle" class="tabelle" hidden>
+        <thead>
+          <tr>
+            <th>Mitglied</th>
+            <th>Dabei</th>
+            <th>Anwesenheit</th>
+            <th>Stunden</th>
+          </tr>
+        </thead>
+        <tbody id="auswertung-zeilen"></tbody>
+      </table>
+
+      <h3>Dienste nach Art</h3>
+      <table id="auswertung-arten-tabelle" class="tabelle" hidden>
+        <thead>
+          <tr>
+            <th>Art</th>
+            <th>Dienste</th>
+            <th>Stunden</th>
+          </tr>
+        </thead>
+        <tbody id="auswertung-arten-zeilen"></tbody>
+      </table>
     </section>
 
     <!-- Bereich 4: Verwaltung (nur mit PIN erreichbar) -->
@@ -225,6 +273,23 @@
 
       <hr class="trenner">
 
+      <!-- ===== Dienste löschen ===== -->
+      <h3>Dienste löschen</h3>
+      <p id="verwaltung-dienste-leer" class="leise">Noch keine Dienste eingetragen.</p>
+      <table id="verwaltung-dienste-tabelle" class="tabelle" hidden>
+        <thead>
+          <tr>
+            <th>Datum</th>
+            <th>Thema</th>
+            <th>Anwesend</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="verwaltung-dienste-zeilen"></tbody>
+      </table>
+
+      <hr class="trenner">
+
       <!-- ===== Backup einspielen ===== -->
       <h3>Backup einspielen</h3>
       <p class="leise">Ersetzt alle aktuellen Daten durch die Daten aus einer Backup-Datei.</p>
@@ -264,6 +329,7 @@
   <script src="js/mitglieder.js"></script>
   <script src="js/ausbilder.js"></script>
   <script src="js/dienste.js"></script>
+  <script src="js/auswertung.js"></script>
   <script src="js/verwaltung.js"></script>
   <script src="js/app.js"></script>
 </body>
