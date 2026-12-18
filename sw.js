@@ -36,6 +36,7 @@ const DATEIEN = [
   "./js/jahresplan.js",
   "./js/kleiderkammer.js",
   "./js/cloud.js",
+  "./js/erinnerung.js",
   "./js/verwaltung.js",
   "./js/app.js",
   "./icons/icon-192.png",

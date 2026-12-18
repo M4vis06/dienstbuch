@@ -72,6 +72,9 @@ function datenExportieren() {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(datei);
   link.download = "dienstbuch-backup-" + heute + ".json";
+
+  // Merken, wann das letzte Backup war (für die monatliche Erinnerung).
+  localStorage.setItem("jf-letztes-backup", heute);
   link.click();
   URL.revokeObjectURL(link.href);
 }

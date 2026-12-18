@@ -312,6 +312,7 @@ async function nutzerUebernehmen(user) {
   allesNeuZeichnen();   // sofort die Kopie vom Gerät zeigen ...
   cloudNeuLaden();      // ... und dann frisch aus der Cloud holen
   liveStarten();        // ... und ab jetzt auf Änderungen der anderen hören
+  backupErinnerungPruefen(); // Admin: einmal im Monat ans Backup erinnern (erinnerung.js)
 }
 
 // Wird beim Start der App aufgerufen (aus app.js).

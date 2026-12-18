@@ -486,6 +486,17 @@
     <button id="verwaltung-oeffnen" class="knopf-unauffaellig" title="Verwaltung" hidden>&#128274;</button>
   </footer>
 
+  <!-- Monatliche Backup-Erinnerung (js/erinnerung.js) -->
+  <dialog id="backup-dialog">
+    <h3>Zeit für ein Backup</h3>
+    <p>Speichere einmal im Monat eine Sicherung der Daten, falls in der Cloud etwas schiefgeht.</p>
+    <p id="backup-letztes" class="leise"></p>
+    <div class="formular-knoepfe">
+      <button type="button" id="backup-jetzt" class="knopf-haupt">Backup jetzt speichern</button>
+      <button type="button" id="backup-spaeter">Später</button>
+    </div>
+  </dialog>
+
   <!-- Die Skripte kommen ganz unten, damit die Seite schon geladen ist. -->
   <!-- Reihenfolge ist wichtig: Hilfen und Speicher zuerst, app.js zuletzt -->
   <!-- supabase.js ist die Hilfsbibliothek von Supabase (Version 2.120.1) -->
@@ -500,6 +511,7 @@
   <script src="js/jahresplan.js"></script>
   <script src="js/kleiderkammer.js"></script>
   <script src="js/cloud.js"></script>
+  <script src="js/erinnerung.js"></script>
   <script src="js/verwaltung.js"></script>
   <script src="js/app.js"></script>
 </body>

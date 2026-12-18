@@ -25,6 +25,7 @@ Immer denselben Browser benutzen, denn die Daten liegen im Speicher dieses Brows
 | `js/kleiderkammer.js` | Kleidung im Profil anfordern, abhaken, Bestellliste |
 | `js/supabase.js` | Fertige Hilfsbibliothek von Supabase (Version 2.120.1), nicht selbst ändern |
 | `js/cloud.js` | Anmeldung und Abgleich mit der Online-Datenbank, Offline-Kopie |
+| `js/erinnerung.js` | Monatliche Backup-Erinnerung für den Jugendwart |
 | `js/verwaltung.js` | Bereich Verwaltung öffnen/schließen (nur Jugendwart) |
 | `supabase/` | Datenbank-Aufbau (`datenbank.sql`) und Einrichtungs-Anleitung |
 | `js/app.js` | Steuerung: was beim Klicken passiert, z. B. Bereich wechseln |
