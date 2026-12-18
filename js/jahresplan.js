@@ -7,6 +7,8 @@
     id: "t-1734550000000",
     datum: "2027-07-07",
     bis: "2027-07-11",        // nur bei mehrtägigen Terminen, sonst ""
+    beginn: "17:00",          // Uhrzeit, freiwillig (sonst "")
+    ende: "19:00",            // Uhrzeit, freiwillig (sonst "")
     titel: "Zeltlager",
     faelltAus: false,         // true = Termin fällt aus
     notiz: "Zelte prüfen!"
@@ -27,6 +29,14 @@ function terminTag(datum) {
   const tag = new Date(datum + "T00:00");
   const wochentag = tag.toLocaleDateString("de-DE", { weekday: "short" });
   return wochentag + " " + datum.slice(8, 10) + "." + datum.slice(5, 7) + ".";
+}
+
+// Macht aus Beginn und Ende den Text "17:00–19:00 Uhr" (oder "ab 17:00 Uhr").
+function terminUhrzeit(t) {
+  if (t.beginn && t.ende) return t.beginn + "–" + t.ende + " Uhr";
+  if (t.beginn) return "ab " + t.beginn + " Uhr";
+  if (t.ende) return "bis " + t.ende + " Uhr";
+  return "";
 }
 
 // Füllt die Jahresauswahl. Ohne frühere Wahl wird das aktuelle Jahr
@@ -85,6 +95,13 @@ function terminKarte(t, istNaechster, dienst) {
   const datum = document.createElement("div");
   datum.className = "termin-datum";
   datum.textContent = terminTag(t.datum) + (t.bis ? " – " + terminTag(t.bis) : "");
+  // Uhrzeit (falls eingetragen) klein unter dem Datum
+  if (terminUhrzeit(t)) {
+    const uhrzeit = document.createElement("div");
+    uhrzeit.className = "termin-uhrzeit";
+    uhrzeit.textContent = terminUhrzeit(t);
+    datum.appendChild(uhrzeit);
+  }
   karte.appendChild(datum);
 
   // Mitte: Titel, Hinweise und Notizfeld
@@ -219,6 +236,8 @@ function terminBearbeiten(id) {
   feld("termin-id").value = t.id;
   feld("termin-datum").value = t.datum;
   feld("termin-bis").value = t.bis || "";
+  feld("termin-beginn").value = t.beginn || "";
+  feld("termin-ende").value = t.ende || "";
   feld("termin-titel").value = t.titel;
   feld("termin-faellt-aus").checked = !!t.faelltAus;
   feld("termin-notiz").value = t.notiz || "";
@@ -249,6 +268,8 @@ feld("termin-formular").addEventListener("submit", function (ereignis) {
     id: id || neueId("t"),
     datum: feld("termin-datum").value,
     bis: feld("termin-bis").value,
+    beginn: feld("termin-beginn").value,
+    ende: feld("termin-ende").value,
     titel: feld("termin-titel").value.trim(),
     faelltAus: feld("termin-faellt-aus").checked,
     notiz: feld("termin-notiz").value.trim()
@@ -305,6 +326,8 @@ feld("termine-datei").addEventListener("change", function (ereignis) {
           id: neueId("t") + "-" + nummer, // Nummer anhängen, damit jede id anders ist
           datum: t.datum,
           bis: t.bis || "",
+          beginn: t.beginn || "",
+          ende: t.ende || "",
           titel: t.titel,
           faelltAus: !!t.faelltAus,
           notiz: t.notiz || ""

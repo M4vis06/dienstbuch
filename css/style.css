@@ -664,3 +664,9 @@ dialog input::placeholder {
   flex-wrap: wrap;
   justify-content: flex-end;
 }
+
+/* Uhrzeit klein unter dem Datum eines Termins */
+.termin-uhrzeit {
+  font-size: 0.8rem;
+  margin-top: 0.15rem;
+}

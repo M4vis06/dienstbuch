@@ -323,6 +323,9 @@ function dienstAusTermin(terminId) {
 
   feld("dienst-termin-id").value = t.id;
   feld("dienst-datum").value = t.datum;
+  // Uhrzeiten nur übernehmen, wenn sie im Termin stehen (sonst bleiben 17–19 Uhr).
+  if (t.beginn) feld("dienst-beginn").value = t.beginn;
+  if (t.ende) feld("dienst-ende").value = t.ende;
   // "Dienst" ist kein richtiges Thema, dann bleibt das Feld zum Ausfüllen leer.
   feld("dienst-thema").value = t.titel === "Dienst" ? "" : t.titel;
   feld("dienst-bemerkung").value = t.notiz || "";
