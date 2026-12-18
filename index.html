@@ -82,13 +82,17 @@
         <label>Ort
           <input type="text" id="dienst-ort" placeholder="z. B. Gerätehaus">
         </label>
-        <label>Ausbilder
-          <!-- Die Auswahl füllt js/dienste.js mit den Ausbildern aus der Verwaltung -->
-          <select id="dienst-ausbilder"></select>
-        </label>
         <label class="ganze-breite">Bemerkung
           <textarea id="dienst-bemerkung" rows="2"></textarea>
         </label>
+
+        <!-- Ausbilder: für jeden Ausbilder aus der Verwaltung ein Kästchen -->
+        <fieldset class="ganze-breite anwesenheit">
+          <legend>Ausbilder (<span id="ausbilder-anzahl">0</span>)</legend>
+          <p id="ausbilder-auswahl-leer" class="leise">Lege zuerst in der Verwaltung Ausbilder an, dann kannst du sie hier abhaken.</p>
+          <!-- Die Kästchen füllt js/dienste.js automatisch -->
+          <div id="ausbilder-auswahl" class="anwesenheit-liste"></div>
+        </fieldset>
 
         <!-- Anwesenheit: für jedes Mitglied ein Kästchen zum Abhaken -->
         <fieldset class="ganze-breite anwesenheit">
@@ -117,6 +121,7 @@
             <th>Datum</th>
             <th>Art</th>
             <th>Thema</th>
+            <th>Ausbilder</th>
             <th>Dauer</th>
             <th>Anwesend</th>
             <th></th>

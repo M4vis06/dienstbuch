@@ -11,11 +11,22 @@
     art: "Übungsdienst",
     thema: "Knoten und Stiche",
     ort: "Gerätehaus",
-    ausbilder: "Mavis",
+    ausbilder: ["Mavis Muster", "Tom Beispiel"],  // Namen, mehrere möglich
     bemerkung: "",
     anwesend: ["m-1734...", "m-1735..."]   // ids der anwesenden Mitglieder
   }
+
+  Früher konnte ein Dienst nur EINEN Ausbilder haben, als Text gespeichert
+  (z. B. ausbilder: "Mavis Muster"). Die Funktion ausbilderVonDienst()
+  macht daraus immer eine Liste, damit alte Dienste weiter funktionieren.
 */
+
+// Gibt die Ausbilder eines Dienstes immer als Liste zurück.
+function ausbilderVonDienst(d) {
+  if (Array.isArray(d.ausbilder)) return d.ausbilder; // neu: schon eine Liste
+  if (d.ausbilder) return [d.ausbilder];              // alt: ein einzelner Name
+  return [];                                          // keiner eingetragen
+}
 
 // Rechnet aus Beginn und Ende die Dauer in Minuten aus.
 function dauerInMinuten(beginn, ende) {
@@ -104,6 +115,7 @@ function diensteAnzeigen() {
       datumDeutsch(d.datum),
       d.art,
       d.thema,
+      ausbilderVonDienst(d).join(", "),
       dauerText(dauerInMinuten(d.beginn, d.ende)),
       d.anwesend.length
     ], [
@@ -111,7 +123,7 @@ function diensteAnzeigen() {
     ]);
 
     // Fährt man mit der Maus über die Anzahl, erscheinen die Namen.
-    zeile.children[4].title = d.anwesend
+    zeile.children[5].title = d.anwesend
       .map(function (id) { return namen[id] || "(gelöschtes Mitglied)"; })
       .join(", ");
     ansicht.appendChild(zeile);
@@ -127,38 +139,51 @@ function diensteAnzeigen() {
   });
 }
 
-// Füllt die Ausbilder-Auswahl mit den Ausbildern aus der Verwaltung.
-// "gewaehlt" ist der Name, der ausgewählt sein soll.
+// Liest aus den Kästchen, welche Ausbilder gerade angehakt sind (ihre Namen).
+function angehakteAusbilder() {
+  const kaestchen = document.querySelectorAll("#ausbilder-auswahl input:checked");
+  return Array.from(kaestchen).map(function (k) { return k.value; });
+}
+
+// Zählt die Haken und schreibt die Zahl neben "Ausbilder".
+function ausbilderZaehlen() {
+  feld("ausbilder-anzahl").textContent = angehakteAusbilder().length;
+}
+
+// Baut für jeden Ausbilder aus der Verwaltung ein Kästchen.
+// "gewaehlt" ist die Liste der Namen, die einen Haken haben sollen.
 function ausbilderAuswahlAufbauen(gewaehlt) {
-  const auswahl = feld("dienst-ausbilder");
-  auswahl.innerHTML = "";
+  const liste = feld("ausbilder-auswahl");
+  liste.innerHTML = "";
 
   // Namen aller Ausbilder, z. B. ["Mavis Muster", "Tom Beispiel"]
   const namen = nachNameSortiert(datenLaden().ausbilder).map(function (a) {
     return a.vorname + " " + a.nachname;
   });
 
-  // Ein alter Dienst kann einen Namen haben, den es in der Liste nicht mehr
-  // gibt (Ausbilder gelöscht). Dann nehmen wir ihn trotzdem auf, damit er
-  // beim Speichern nicht verloren geht.
-  if (gewaehlt && !namen.includes(gewaehlt)) {
-    namen.push(gewaehlt);
-  }
-
-  // Erste Möglichkeit: kein Ausbilder
-  const leer = document.createElement("option");
-  leer.value = "";
-  leer.textContent = namen.length ? "– bitte wählen –" : "– erst in der Verwaltung anlegen –";
-  auswahl.appendChild(leer);
-
-  namen.forEach(function (name) {
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = name;
-    auswahl.appendChild(option);
+  // Ein alter Dienst kann Namen haben, die es in der Liste nicht mehr gibt
+  // (Ausbilder gelöscht). Die nehmen wir trotzdem auf, damit sie beim
+  // Speichern nicht verloren gehen.
+  gewaehlt.forEach(function (name) {
+    if (!namen.includes(name)) namen.push(name);
   });
 
-  auswahl.value = gewaehlt || "";
+  feld("ausbilder-auswahl-leer").hidden = namen.length > 0;
+
+  namen.forEach(function (name) {
+    const label = document.createElement("label");
+    const kaestchen = document.createElement("input");
+    kaestchen.type = "checkbox";
+    kaestchen.value = name;
+    kaestchen.checked = gewaehlt.includes(name);
+    kaestchen.addEventListener("change", ausbilderZaehlen);
+
+    label.appendChild(kaestchen);
+    label.append(" " + name);
+    liste.appendChild(label);
+  });
+
+  ausbilderZaehlen();
 }
 
 // Formular leeren. Das Datum wird auf heute gesetzt, das spart Tipparbeit.
@@ -168,7 +193,7 @@ function dienstFormularZuruecksetzen() {
   feld("dienst-datum").value = heuteAlsText();
   feld("dienst-formular-titel").textContent = "Neuer Dienst";
   feld("dienst-abbrechen").hidden = true;
-  ausbilderAuswahlAufbauen("");
+  ausbilderAuswahlAufbauen([]);
   anwesenheitAufbauen([]);
 }
 
@@ -184,7 +209,7 @@ function dienstBearbeiten(id) {
   feld("dienst-art").value = d.art;
   feld("dienst-thema").value = d.thema;
   feld("dienst-ort").value = d.ort;
-  ausbilderAuswahlAufbauen(d.ausbilder);
+  ausbilderAuswahlAufbauen(ausbilderVonDienst(d));
   feld("dienst-bemerkung").value = d.bemerkung;
   anwesenheitAufbauen(d.anwesend);
 
@@ -232,7 +257,7 @@ feld("dienst-formular").addEventListener("submit", function (ereignis) {
     art: feld("dienst-art").value,
     thema: feld("dienst-thema").value.trim(),
     ort: feld("dienst-ort").value.trim(),
-    ausbilder: feld("dienst-ausbilder").value,
+    ausbilder: angehakteAusbilder(),
     bemerkung: feld("dienst-bemerkung").value.trim(),
     anwesend: angehakteIds().concat(alteGeloeschte)
   };
@@ -269,7 +294,7 @@ feld("keiner-anwesend").addEventListener("click", function () {
 // So erscheinen neu angelegte Mitglieder und Ausbilder sofort im Formular,
 // ohne dass schon gesetzte Haken oder die Auswahl verloren gehen.
 function diensteAktualisieren() {
-  ausbilderAuswahlAufbauen(feld("dienst-ausbilder").value);
+  ausbilderAuswahlAufbauen(angehakteAusbilder());
   anwesenheitAufbauen(angehakteIds());
   diensteAnzeigen();
 }
