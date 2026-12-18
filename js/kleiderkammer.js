@@ -22,7 +22,7 @@
   }
 */
 
-const ARTIKEL = ["Hose", "Jacke", "Handschuhe", "Helm", "Stiefel", "T-Shirt", "Pullover", "Sonstiges"];
+const ARTIKEL = ["Hose", "Jacke", "Handschuhe", "Helm", "T-Shirt", "Pullover", "Sonstiges"];
 
 // Diese Artikel haben ein eigenes Größenfeld im Profil.
 const GROESSEN_FELD = { "Hose": "hose", "Jacke": "jacke", "Handschuhe": "handschuhe" };
