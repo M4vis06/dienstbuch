@@ -20,6 +20,7 @@ Immer denselben Browser benutzen, denn die Daten liegen im Speicher dieses Brows
 | `js/ausbilder.js` | Ausbilder in der Verwaltung pflegen |
 | `js/dienste.js` | Dienstbuch: Dienste eintragen, Anwesenheit abhaken, bearbeiten (löschen in der Verwaltung) |
 | `js/auswertung.js` | Auswertung: Kennzahlen, Anwesenheit pro Mitglied, Dienste nach Art |
+| `js/jahresplan.js` | Jahresplan: Termine nach Monaten, Notizen, Termine aus Datei laden |
 | `js/verwaltung.js` | PIN-Sperre für den Bereich Verwaltung |
 | `js/app.js` | Steuerung: was beim Klicken passiert, z. B. Bereich wechseln |
 | `manifest.json` | Name, Farben und Icon der App für den iPhone-Home-Bildschirm |

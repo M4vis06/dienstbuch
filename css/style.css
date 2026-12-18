@@ -310,6 +310,126 @@ button:hover,
   width: 110px;
 }
 
+/* ---------- Jahresplan ---------- */
+
+/* Der aufklappbare Kasten "+ Termin hinzufügen" */
+.aufklapper {
+  margin: 1rem 0;
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+}
+
+.aufklapper summary {
+  cursor: pointer;
+  color: var(--rot);
+  font-weight: 600;
+}
+
+.aufklapper[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+/* Kästchen mit Text daneben (z. B. "Fällt aus") */
+.formular label.haken {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+}
+
+/* Monatsüberschrift */
+.monat {
+  margin: 1.5rem 0 0.5rem 0;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--rand);
+  color: var(--text-leise);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Ein Termin: Datum links, Titel und Notiz in der Mitte, Knöpfe rechts */
+.termin {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--rand);
+}
+
+.termin-datum {
+  color: var(--text-leise);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.15rem;
+}
+
+.termin-titel {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+/* Das Notizfeld wirkt wie normaler Text, bis man hineintippt */
+.termin-notiz {
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-leise);
+  font-size: 0.9rem;
+  padding: 0.3rem 0.4rem;
+  resize: vertical;
+}
+
+.termin-notiz:hover,
+.termin-notiz:focus {
+  background: var(--flaeche-hell);
+  border-color: var(--rand);
+  color: var(--text);
+}
+
+.termin-knoepfe {
+  display: flex;
+  gap: 0.3rem;
+}
+
+/* Vergangene Termine etwas blasser */
+.termin.vergangen {
+  opacity: 0.55;
+}
+
+/* Ausfallende Termine: Titel durchgestrichen */
+.termin.faellt-aus .termin-titel {
+  text-decoration: line-through;
+  text-decoration-color: var(--rot);
+}
+
+/* Der nächste Termin bekommt links einen roten Strich */
+.termin.naechster {
+  box-shadow: inset 3px 0 0 var(--rot);
+  background: var(--flaeche-hell);
+}
+
+/* Kleine Hinweis-Schilder wie "fällt aus" */
+.marke {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--rot);
+  color: white;
+  vertical-align: middle;
+  text-decoration: none;
+}
+
+.marke-hell {
+  background: transparent;
+  border: 1px solid var(--rot);
+  color: var(--rot);
+}
+
 /* ---------- Auswertung ---------- */
 
 /* Die Jahresauswahl rechts neben der Überschrift */
@@ -460,6 +580,16 @@ dialog input::placeholder {
 /* ---------- Kleine Bildschirme (iPhone) ----------
    Alles hier drin gilt nur, wenn das Fenster höchstens 600 Pixel breit ist. */
 @media (max-width: 600px) {
+  /* Termine: Datum oben, darunter Titel und Notiz, Knöpfe rechts daneben */
+  .termin {
+    grid-template-columns: 1fr auto;
+  }
+
+  .termin-datum {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+  }
+
   .kopf {
     padding: 0.75rem 1rem;
   }

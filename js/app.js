@@ -25,6 +25,11 @@ function bereichZeigen(name) {
     diensteAktualisieren();
   }
 
+  // Beim Wechsel zum Jahresplan: neu zeichnen.
+  if (name === "jahresplan") {
+    jahresplanAnzeigen();
+  }
+
   // Beim Wechsel zur Auswertung: mit den aktuellen Daten neu rechnen.
   if (name === "auswertung") {
     auswertungAnzeigen();

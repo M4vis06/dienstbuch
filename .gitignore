@@ -3,3 +3,6 @@
 
 # Backups enthalten persönliche Daten der Kinder und gehören nicht ins Git
 *backup*.json
+
+# Eigene Terminlisten zum Laden (enthalten Namen) bleiben nur auf dem Mac
+dienstplan-*.json

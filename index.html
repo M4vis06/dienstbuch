@@ -32,6 +32,7 @@
       <!-- data-bereich sagt dem JavaScript, welcher Bereich gezeigt werden soll -->
       <button class="nav-knopf aktiv" data-bereich="mitglieder">Mitglieder</button>
       <button class="nav-knopf" data-bereich="dienste">Dienste</button>
+      <button class="nav-knopf" data-bereich="jahresplan">Jahresplan</button>
       <button class="nav-knopf" data-bereich="auswertung">Auswertung</button>
       <!-- Dieser Knopf erscheint erst, wenn die Verwaltung mit der PIN entsperrt ist -->
       <button class="nav-knopf" data-bereich="verwaltung" id="nav-verwaltung" hidden>Verwaltung</button>
@@ -151,6 +152,57 @@
         </thead>
         <tbody id="dienste-zeilen"></tbody>
       </table>
+    </section>
+
+    <!-- Bereich: Jahresplan -->
+    <section id="jahresplan" class="bereich" hidden>
+      <div class="kopf-zeile">
+        <h2>Jahresplan</h2>
+        <label class="zeitraum">Jahr
+          <!-- Die Jahre füllt js/jahresplan.js aus den eingetragenen Terminen -->
+          <select id="jahresplan-jahr"></select>
+        </label>
+      </div>
+
+      <!-- Formular für einen neuen Termin (aufklappbar, damit der Plan im Vordergrund steht) -->
+      <details id="termin-bereich" class="aufklapper">
+        <summary id="termin-formular-titel">Termin hinzufügen</summary>
+        <form id="termin-formular" class="formular">
+          <input type="hidden" id="termin-id">
+          <label>Datum *
+            <input type="date" id="termin-datum" required>
+          </label>
+          <label>Bis (bei mehreren Tagen)
+            <input type="date" id="termin-bis">
+          </label>
+          <label class="ganze-breite">Was? *
+            <input type="text" id="termin-titel" required placeholder="z. B. Dienst, Osterfeuer, Zeltlager">
+          </label>
+          <label class="haken">
+            <input type="checkbox" id="termin-faellt-aus"> Fällt aus
+          </label>
+          <label class="ganze-breite">Notiz
+            <textarea id="termin-notiz" rows="2"></textarea>
+          </label>
+          <div class="formular-knoepfe">
+            <button type="submit" class="knopf-haupt">Speichern</button>
+            <button type="button" id="termin-abbrechen">Abbrechen</button>
+          </div>
+        </form>
+      </details>
+
+      <p id="jahresplan-leer" class="leise">Für dieses Jahr gibt es noch keine Termine.</p>
+
+      <!-- Die Monate und Termine füllt js/jahresplan.js automatisch -->
+      <div id="jahresplan-liste"></div>
+
+      <p class="leise abstand-oben">
+        Termine aus einer Datei übernehmen (z. B. den Dienstplan 2027):
+        <label class="knopf-label">
+          Termine laden
+          <input type="file" id="termine-datei" accept=".json,application/json" hidden>
+        </label>
+      </p>
     </section>
 
     <!-- Bereich 3: Auswertung -->
@@ -386,6 +438,7 @@
   <script src="js/ausbilder.js"></script>
   <script src="js/dienste.js"></script>
   <script src="js/auswertung.js"></script>
+  <script src="js/jahresplan.js"></script>
   <script src="js/verwaltung.js"></script>
   <script src="js/app.js"></script>
 </body>
