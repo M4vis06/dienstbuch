@@ -555,6 +555,7 @@ dialog input::placeholder {
 
 /* ---------- Fußzeile mit Export/Import ---------- */
 .fuss {
+  /* Fußzeile: Name, Status und Knöpfe in einer Reihe */
   max-width: 900px;
   margin: 0 auto 2rem auto;
   padding: 0 1.5rem;
@@ -617,6 +618,7 @@ dialog input::placeholder {
   }
 
   .fuss {
+  /* Fußzeile: Name, Status und Knöpfe in einer Reihe */
     padding: 0 0.75rem;
   }
 
@@ -669,4 +671,51 @@ dialog input::placeholder {
 .termin-uhrzeit {
   font-size: 0.8rem;
   margin-top: 0.15rem;
+}
+
+/* ===== Anmeldung (Cloud) ===== */
+
+/* Solange niemand angemeldet ist, bleibt die eigentliche App versteckt. */
+body.gesperrt > .kopf,
+body.gesperrt > main,
+body.gesperrt > .fuss {
+  /* Fußzeile: Name, Status und Knöpfe in einer Reihe */
+  display: none;
+}
+
+.anmeldung {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.anmelde-karte {
+  width: 100%;
+  max-width: 24rem;
+}
+
+.anmelde-karte h1 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.anmelde-karte .formular {
+  grid-template-columns: 1fr;
+}
+
+/* Speicher-Status in der Fußzeile */
+.cloud-status {
+  font-size: 0.85rem;
+  color: var(--text-leise, #9aa0a6);
+}
+.cloud-status.ok { color: #57ab5a; }
+.cloud-status.warnung { color: #e0a030; }
+
+.anmelde-karte {
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: 10px;
+  padding: 1.5rem;
 }

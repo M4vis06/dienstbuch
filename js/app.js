@@ -5,7 +5,7 @@
 
 // Zeigt einen Bereich (z. B. "dienste") und versteckt die anderen.
 function bereichZeigen(name) {
-  // Die Verwaltung gibt es nur, wenn sie mit der PIN entsperrt wurde.
+  // Die Verwaltung gibt es nur für den Jugendwart, wenn sie geöffnet wurde.
   if (name === "verwaltung" && !verwaltungEntsperrt()) {
     name = "mitglieder";
   }
@@ -63,6 +63,9 @@ document.getElementById("import-datei").addEventListener("change", function (ere
 
 // Beim Start: den zuletzt geöffneten Bereich zeigen (sonst "mitglieder").
 bereichZeigen(localStorage.getItem("jf-letzter-bereich") || "mitglieder");
+
+// Anmeldung prüfen und Daten aus der Cloud holen (siehe cloud.js).
+cloudStarten();
 
 // Offline-Speicher (Service Worker) anmelden, damit die App auf dem iPhone
 // auch ohne Internet startet. Das klappt nur über eine https-Adresse,

@@ -5,6 +5,8 @@
   Speicher, den jede Webseite im Browser bekommt. Er bleibt erhalten,
   auch wenn man den Browser schließt.
 
+  Seit der Cloud-Version ist der localStorage nur noch die Kopie auf dem
+  Gerät: cloud.js schickt jede Änderung an die Online-Datenbank.
   Wichtig: Der localStorage gehört zu EINEM Browser auf EINEM Rechner.
   Deshalb gibt es Export/Import als Backup-Datei.
 */
@@ -46,6 +48,11 @@ function datenLaden() {
 function datenSpeichern(daten) {
   const text = JSON.stringify(daten); // Objekt in Text umwandeln
   localStorage.setItem(SPEICHER_SCHLUESSEL, text);
+
+  // Merken, dass es Neues für die Cloud gibt, und den Abgleich anstoßen
+  // (siehe cloud.js). So landen Änderungen auch bei den anderen Betreuern.
+  localStorage.setItem("jf-cloud-ausstehend", "1");
+  cloudAbgleichPlanen();
 }
 
 // Export: alle Daten als JSON-Datei herunterladen.

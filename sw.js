@@ -25,6 +25,7 @@ const DATEIEN = [
   "./index.html",
   "./manifest.json",
   "./css/style.css",
+  "./js/supabase.js",
   "./js/hilfen.js",
   "./js/speicher.js",
   "./js/mitglieder.js",
@@ -32,6 +33,7 @@ const DATEIEN = [
   "./js/dienste.js",
   "./js/auswertung.js",
   "./js/jahresplan.js",
+  "./js/cloud.js",
   "./js/verwaltung.js",
   "./js/app.js",
   "./icons/icon-192.png",
@@ -56,6 +58,8 @@ self.addEventListener("activate", function (ereignis) {
 // Bei jedem Abruf einer Datei: zuerst Netz, sonst Speicher.
 self.addEventListener("fetch", function (ereignis) {
   if (ereignis.request.method !== "GET") return;
+  // Nur die eigenen App-Dateien merken, nie Anfragen an die Cloud-Datenbank.
+  if (new URL(ereignis.request.url).origin !== self.location.origin) return;
 
   ereignis.respondWith(
     fetch(ereignis.request)

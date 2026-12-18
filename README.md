@@ -21,24 +21,37 @@ Immer denselben Browser benutzen, denn die Daten liegen im Speicher dieses Brows
 | `js/dienste.js` | Dienstbuch: Dienste eintragen, Anwesenheit abhaken, bearbeiten (löschen in der Verwaltung) |
 | `js/auswertung.js` | Auswertung: Kennzahlen, Anwesenheit pro Mitglied, Dienste nach Art |
 | `js/jahresplan.js` | Jahresplan: Termine nach Monaten, Notizen, Termine aus Datei laden |
-| `js/verwaltung.js` | PIN-Sperre für den Bereich Verwaltung |
+| `js/supabase.js` | Fertige Hilfsbibliothek von Supabase (Version 2.120.1), nicht selbst ändern |
+| `js/cloud.js` | Anmeldung und Abgleich mit der Online-Datenbank, Offline-Kopie |
+| `js/verwaltung.js` | Bereich Verwaltung öffnen/schließen (nur Jugendwart) |
+| `supabase/` | Datenbank-Aufbau (`datenbank.sql`) und Einrichtungs-Anleitung |
 | `js/app.js` | Steuerung: was beim Klicken passiert, z. B. Bereich wechseln |
 | `manifest.json` | Name, Farben und Icon der App für den iPhone-Home-Bildschirm |
 | `sw.js` | Service Worker: merkt sich die App-Dateien, damit sie offline startet |
 | `icons/` | App-Icon (icon.svg ist die Vorlage, die PNG-Bilder sind daraus gemacht) |
 | `.gitignore` | Sagt Git, welche Dateien es ignorieren soll |
 
-## Verwaltung (mit PIN)
+## Anmeldung und Cloud
 
-Unten rechts ist ein kleines Schloss. Beim ersten Klick legst du eine PIN fest,
-danach fragt es jedes Mal danach. In der Verwaltung pflegst du Mitglieder und Ausbilder, löschst Dienste
-und kannst ein Backup einspielen. Nach dem Neuladen ist sie wieder gesperrt.
+Die Daten liegen online bei Supabase (Server in Frankfurt). Jede Person meldet
+sich mit E-Mail und Passwort an und sieht dieselben Daten.
 
-Die PIN ist ein Sichtschutz, kein echter Schutz: Wer sich auskennt, kommt
-im Browser auch ohne PIN an die Daten.
+- **Jugendwart (Admin):** darf alles. Unten rechts erscheint das Schloss, das die
+  Verwaltung öffnet (Mitglieder, Ausbilder, Dienste löschen, Backup laden).
+- **Betreuer:** Dienste eintragen und ändern, Anwesenheit, Jahresplan mit
+  Notizen, Kleidergrößen. Nichts löschen, keine Stammdaten.
+  Das prüft die Datenbank selbst, nicht nur die App.
 
-**PIN vergessen?** In Safari unter „Entwickeln“ die „JavaScript-Konsole“ öffnen
-und `localStorage.removeItem("jf-admin-pin")` eingeben. Danach eine neue PIN festlegen.
+**Betreuer einladen:** Supabase → Authentication → Users → Add user →
+Send invitation. Die Person bekommt eine Mail, legt ihr Passwort fest und ist
+automatisch Betreuer. Zum Admin machen: im SQL Editor
+`update public.profile set rolle = 'admin' where name = 'ihre@email.de';`
+
+**Ohne Internet:** Die App arbeitet mit ihrer Kopie auf dem Gerät weiter.
+Unten steht dann „Offline – wird später gespeichert“. Sobald wieder Netz da
+ist, wird alles nachgeschickt.
+
+**Abmelden** entfernt die Daten vom Gerät (sie bleiben in der Cloud).
 
 ## Datensicherung
 

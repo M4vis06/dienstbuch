@@ -22,7 +22,43 @@
   <meta name="apple-mobile-web-app-title" content="Dienstbuch">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
-<body>
+<!-- "gesperrt" versteckt die App, bis klar ist, wer angemeldet ist (cloud.js) -->
+<body class="gesperrt">
+
+  <!-- Anmeldung: wird statt der App gezeigt, solange niemand angemeldet ist -->
+  <div id="anmeldung" class="anmeldung" hidden>
+    <div class="anmelde-karte">
+      <h1>Dienstbuch Jugendfeuerwehr</h1>
+
+      <form id="anmelde-formular" class="formular" hidden>
+        <label class="ganze-breite">E-Mail
+          <input type="email" id="anmelde-email" autocomplete="username" required>
+        </label>
+        <label class="ganze-breite">Passwort
+          <input type="password" id="anmelde-passwort" autocomplete="current-password" required>
+        </label>
+        <div class="formular-knoepfe ganze-breite">
+          <button type="submit" class="knopf-haupt">Anmelden</button>
+          <button type="button" id="passwort-vergessen" class="knopf-unauffaellig">Passwort vergessen?</button>
+        </div>
+      </form>
+
+      <form id="passwort-formular" class="formular" hidden>
+        <p class="ganze-breite">Willkommen! Lege bitte dein Passwort fest (mindestens 8 Zeichen).</p>
+        <label class="ganze-breite">Neues Passwort
+          <input type="password" id="neues-passwort" autocomplete="new-password" minlength="8" required>
+        </label>
+        <label class="ganze-breite">Passwort wiederholen
+          <input type="password" id="neues-passwort-2" autocomplete="new-password" minlength="8" required>
+        </label>
+        <div class="formular-knoepfe ganze-breite">
+          <button type="submit" class="knopf-haupt">Speichern</button>
+        </div>
+      </form>
+
+      <p id="anmelde-meldung" hidden></p>
+    </div>
+  </div>
 
   <!-- Kopfzeile mit Titel und Navigation -->
   <header class="kopf">
@@ -267,13 +303,12 @@
       </table>
     </section>
 
-    <!-- Bereich 4: Verwaltung (nur mit PIN erreichbar) -->
+    <!-- Bereich 4: Verwaltung (nur für den Jugendwart) -->
     <section id="verwaltung" class="bereich" hidden>
       <div class="kopf-zeile">
         <h2>Verwaltung</h2>
         <div class="knopf-reihe">
-          <button type="button" id="pin-aendern">PIN ändern</button>
-          <button type="button" id="verwaltung-sperren" class="knopf-haupt">Sperren</button>
+          <button type="button" id="verwaltung-sperren" class="knopf-haupt">Schließen</button>
         </div>
       </div>
 
@@ -416,30 +451,19 @@
     </section>
   </main>
 
-  <!-- Fußzeile: Backup speichern und der unauffällige Zugang zur Verwaltung -->
+  <!-- Fußzeile: wer angemeldet ist, Speicher-Status, Backup und Verwaltung -->
   <footer class="fuss">
-    <span>Datensicherung:</span>
-    <button id="export-knopf">Backup speichern (Export)</button>
-    <button id="verwaltung-oeffnen" class="knopf-unauffaellig" title="Verwaltung">&#128274;</button>
+    <span id="nutzer-name"></span>
+    <span id="cloud-status" class="cloud-status"></span>
+    <button id="abmelden" class="knopf-klein">Abmelden</button>
+    <button id="export-knopf" class="knopf-klein">Backup speichern</button>
+    <button id="verwaltung-oeffnen" class="knopf-unauffaellig" title="Verwaltung" hidden>&#128274;</button>
   </footer>
-
-  <!-- Fenster für die PIN-Eingabe. <dialog> ist ein eingebautes Popup-Fenster. -->
-  <dialog id="pin-dialog">
-    <form id="pin-formular" method="dialog">
-      <h3 id="pin-titel">PIN eingeben</h3>
-      <p id="pin-hinweis" class="leise"></p>
-      <input type="password" id="pin-eingabe" inputmode="numeric" autocomplete="off"
-             pattern="[0-9]{4,8}" placeholder="4 bis 8 Ziffern" required>
-      <p id="pin-fehler" class="fehler" hidden></p>
-      <div class="formular-knoepfe">
-        <button type="submit" class="knopf-haupt">OK</button>
-        <button type="button" id="pin-abbrechen">Abbrechen</button>
-      </div>
-    </form>
-  </dialog>
 
   <!-- Die Skripte kommen ganz unten, damit die Seite schon geladen ist. -->
   <!-- Reihenfolge ist wichtig: Hilfen und Speicher zuerst, app.js zuletzt -->
+  <!-- supabase.js ist die Hilfsbibliothek von Supabase (Version 2.120.1) -->
+  <script src="js/supabase.js"></script>
   <script src="js/hilfen.js"></script>
   <script src="js/speicher.js"></script>
   <script src="js/mitglieder.js"></script>
@@ -447,6 +471,7 @@
   <script src="js/dienste.js"></script>
   <script src="js/auswertung.js"></script>
   <script src="js/jahresplan.js"></script>
+  <script src="js/cloud.js"></script>
   <script src="js/verwaltung.js"></script>
   <script src="js/app.js"></script>
 </body>
