@@ -265,6 +265,24 @@ drop policy if exists "Admin löscht" on public.kleidung;
 create policy "Admin löscht" on public.kleidung for delete to authenticated using (public.ist_admin());
 
 
+-- ---------- Live-Aktualisierung (siehe auch live.sql) ---------------
+
+--
+
+do $$
+declare
+  tabelle text;
+begin
+  foreach tabelle in array array['mitglieder', 'ausbilder', 'dienste', 'termine', 'kleidung'] loop
+    if not exists (select 1 from pg_publication_tables
+                   where pubname = 'supabase_realtime' and schemaname = 'public'
+                     and tablename = tabelle) then
+      execute format('alter publication supabase_realtime add table public.%I', tabelle);
+    end if;
+  end loop;
+end $$;
+
+
 -- ---------- 4. Dich selbst zur Admin machen --------------------------
 -- Erst ausführen, NACHDEM du dich in Supabase als Nutzerin angelegt hast
 -- (Anleitung Schritt 4). Deine E-Mail-Adresse statt des Beispiels einsetzen,

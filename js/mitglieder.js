@@ -157,6 +157,13 @@ function mitgliederAnzeigen() {
 
   const ansicht = feld("mitglieder-zeilen");
   const verwaltung = feld("verwaltung-mitglieder-zeilen");
+  // Welche Profile sind gerade aufgeklappt? Nach dem Neuzeichnen wieder öffnen
+  // (wichtig, wenn Änderungen anderer Betreuer live hereinkommen).
+  const offeneProfile = [];
+  ansicht.querySelectorAll(".profil-zeile:not([hidden])").forEach(function (p) {
+    offeneProfile.push(p.dataset.id);
+  });
+
   ansicht.innerHTML = "";    // alte Zeilen entfernen
   verwaltung.innerHTML = "";
 
@@ -167,7 +174,9 @@ function mitgliederAnzeigen() {
     // Nur zum Ansehen: ohne Knöpfe. Ein Klick klappt das Profil auf und zu.
     const zeile = tabellenZeile([name, alter, m.telefon]);
     const profil = profilZeile(m);
-    zeile.className = "klickbar";
+    profil.dataset.id = m.id;
+    if (offeneProfile.indexOf(m.id) >= 0) profil.hidden = false;
+    zeile.className = "klickbar" + (profil.hidden ? "" : " offen");
     zeile.addEventListener("click", function () {
       profil.hidden = !profil.hidden;
       zeile.classList.toggle("offen", !profil.hidden);

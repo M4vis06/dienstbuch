@@ -311,6 +311,7 @@ async function nutzerUebernehmen(user) {
   anmeldeAnsicht("app");
   allesNeuZeichnen();   // sofort die Kopie vom Gerät zeigen ...
   cloudNeuLaden();      // ... und dann frisch aus der Cloud holen
+  liveStarten();        // ... und ab jetzt auf Änderungen der anderen hören
 }
 
 // Wird beim Start der App aufgerufen (aus app.js).
@@ -426,3 +427,64 @@ document.addEventListener("visibilitychange", function () {
     cloudNeuLaden();
   }
 });
+
+
+// ---------- Live-Aktualisierung (Supabase "Realtime") ------------------
+//
+// Die App hört auf Änderungen in der Datenbank. Speichert ein anderer
+// Betreuer etwas, kommt eine kurze Nachricht, und die App holt den neuen
+// Stand. Eigene Änderungen kennt die App schon, die werden übersprungen.
+
+let liveKanal = null;
+let liveUhr = null;
+let liveNachrichten = [];
+
+function liveStarten() {
+  if (liveKanal) return;
+  liveKanal = wolke.channel("dienstbuch-live")
+    .on("postgres_changes", { event: "*", schema: "public" }, function (nachricht) {
+      if (!SPALTEN[nachricht.table]) return; // z. B. Tabelle "profile"
+      liveNachrichten.push(nachricht);
+      livePruefenPlanen();
+    })
+    .subscribe();
+}
+
+// Kurz warten: Oft kommen mehrere Änderungen auf einmal.
+function livePruefenPlanen() {
+  clearTimeout(liveUhr);
+  liveUhr = setTimeout(livePruefen, 1000);
+}
+
+// Ist eine Nachricht nur das Echo der eigenen Änderung?
+function istEigeneAenderung(nachricht) {
+  const stand = standLaden();
+  if (!stand) return false;
+  const zeilen = stand[nachricht.table] || [];
+  if (nachricht.eventType === "DELETE") {
+    const id = nachricht.old && nachricht.old.id;
+    return !zeilen.some(function (z) { return z.id === id; });
+  }
+  const neu = zeileFuer(nachricht.table, nachricht.new || {});
+  return zeilen.some(function (z) {
+    return z.id === neu.id && vergleichsText(z) === vergleichsText(neu);
+  });
+}
+
+function livePruefen() {
+  // Nicht stören, solange gespeichert wird, noch etwas unterwegs ist
+  // oder gerade jemand in einem Feld tippt. Dann später nochmal schauen.
+  const tippt = document.activeElement &&
+    /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) &&
+    document.activeElement.type !== "checkbox";
+  if (abgleichLaeuft || localStorage.getItem(AUSSTEHEND_SCHLUESSEL) || tippt) {
+    liveUhr = setTimeout(livePruefen, 2000);
+    return;
+  }
+
+  const fremde = liveNachrichten.filter(function (n) { return !istEigeneAenderung(n); });
+  liveNachrichten = [];
+  if (fremde.length > 0) {
+    cloudNeuLaden();
+  }
+}
