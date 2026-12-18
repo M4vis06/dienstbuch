@@ -43,7 +43,7 @@ function datenExportieren() {
   const datei = new Blob([text], { type: "application/json" });
 
   // Dateiname mit heutigem Datum, z. B. dienstbuch-backup-2026-12-18.json
-  const heute = new Date().toISOString().slice(0, 10);
+  const heute = heuteAlsText();
 
   // Ein unsichtbarer Link, den wir "anklicken", um den Download zu starten.
   const link = document.createElement("a");

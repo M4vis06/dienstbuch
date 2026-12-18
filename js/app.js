@@ -15,6 +15,11 @@ function bereichZeigen(name) {
     knopf.classList.toggle("aktiv", knopf.dataset.bereich === name);
   });
 
+  // Beim Wechsel zu den Diensten: Mitglieder-Kästchen und Liste auffrischen.
+  if (name === "dienste") {
+    diensteAktualisieren();
+  }
+
   // Merken, welcher Bereich offen war (für das nächste Öffnen).
   localStorage.setItem("jf-letzter-bereich", name);
 }

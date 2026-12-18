@@ -83,7 +83,78 @@
     <!-- Bereich 2: Dienste -->
     <section id="dienste" class="bereich" hidden>
       <h2>Dienste</h2>
-      <p>Hier tragen wir später die Übungsdienste ins Dienstbuch ein.</p>
+
+      <!-- Formular zum Eintragen und Bearbeiten eines Dienstes -->
+      <h3 id="dienst-formular-titel">Neuer Dienst</h3>
+      <form id="dienst-formular" class="formular">
+        <input type="hidden" id="dienst-id">
+
+        <label>Datum *
+          <input type="date" id="dienst-datum" required>
+        </label>
+        <label>Beginn
+          <input type="time" id="dienst-beginn" value="18:00">
+        </label>
+        <label>Ende
+          <input type="time" id="dienst-ende" value="20:00">
+        </label>
+        <label>Art
+          <select id="dienst-art">
+            <option>Übungsdienst</option>
+            <option>Theorie</option>
+            <option>Leistungsspange / Abzeichen</option>
+            <option>Wettbewerb</option>
+            <option>Ausflug / Freizeit</option>
+            <option>Sonstiges</option>
+          </select>
+        </label>
+        <label class="ganze-breite">Thema *
+          <input type="text" id="dienst-thema" required placeholder="z. B. Knoten und Stiche">
+        </label>
+        <label>Ort
+          <input type="text" id="dienst-ort" placeholder="z. B. Gerätehaus">
+        </label>
+        <label>Ausbilder
+          <input type="text" id="dienst-ausbilder">
+        </label>
+        <label class="ganze-breite">Bemerkung
+          <textarea id="dienst-bemerkung" rows="2"></textarea>
+        </label>
+
+        <!-- Anwesenheit: für jedes Mitglied ein Kästchen zum Abhaken -->
+        <fieldset class="ganze-breite anwesenheit">
+          <legend>Anwesend (<span id="anwesend-anzahl">0</span>)</legend>
+          <div class="anwesenheit-knoepfe">
+            <button type="button" id="alle-anwesend" class="knopf-klein">Alle</button>
+            <button type="button" id="keiner-anwesend" class="knopf-klein">Keiner</button>
+          </div>
+          <p id="anwesenheit-leer" class="leise">Lege zuerst Mitglieder an, dann kannst du sie hier abhaken.</p>
+          <!-- Die Kästchen füllt js/dienste.js automatisch -->
+          <div id="anwesenheit-liste" class="anwesenheit-liste"></div>
+        </fieldset>
+
+        <div class="formular-knoepfe">
+          <button type="submit" class="knopf-haupt">Speichern</button>
+          <button type="button" id="dienst-abbrechen" hidden>Abbrechen</button>
+        </div>
+      </form>
+
+      <!-- Liste aller Dienste -->
+      <h3>Dienstbuch (<span id="dienste-anzahl">0</span>)</h3>
+      <p id="dienste-leer" class="leise">Noch keine Dienste eingetragen.</p>
+      <table id="dienste-tabelle" class="tabelle" hidden>
+        <thead>
+          <tr>
+            <th>Datum</th>
+            <th>Art</th>
+            <th>Thema</th>
+            <th>Dauer</th>
+            <th>Anwesend</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="dienste-zeilen"></tbody>
+      </table>
     </section>
 
     <!-- Bereich 3: Auswertung -->
@@ -104,9 +175,11 @@
   </footer>
 
   <!-- Die Skripte kommen ganz unten, damit die Seite schon geladen ist. -->
-  <!-- Reihenfolge ist wichtig: erst speicher.js, dann mitglieder.js, dann app.js -->
+  <!-- Reihenfolge ist wichtig: Hilfen und Speicher zuerst, app.js zuletzt -->
+  <script src="js/hilfen.js"></script>
   <script src="js/speicher.js"></script>
   <script src="js/mitglieder.js"></script>
+  <script src="js/dienste.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

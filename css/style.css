@@ -137,6 +137,48 @@ select:focus {
   gap: 0.5rem;
 }
 
+/* ---------- Anwesenheitsliste im Dienst-Formular ---------- */
+.anwesenheit {
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.anwesenheit legend {
+  padding: 0 0.4rem;
+  color: var(--text-leise);
+  font-size: 0.85rem;
+}
+
+.anwesenheit-knoepfe {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Namen in mehreren Spalten nebeneinander */
+.anwesenheit-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.4rem 1rem;
+}
+
+/* Die Namen hier sollen normal groß und hell sein, nicht wie Feldbeschriftungen */
+.formular .anwesenheit-liste label {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.anwesenheit-liste input {
+  accent-color: var(--rot);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
 /* ---------- Knöpfe ---------- */
 button,
 .knopf-label {

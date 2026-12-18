@@ -14,11 +14,6 @@
   }
 */
 
-// Kurzform, um ein Element auf der Seite über seine id zu finden.
-function feld(id) {
-  return document.getElementById(id);
-}
-
 // Rechnet aus einem Geburtsdatum ("2013-04-02") das Alter in Jahren aus.
 function alterBerechnen(geburtsdatum) {
   if (!geburtsdatum) return "";
@@ -31,13 +26,6 @@ function alterBerechnen(geburtsdatum) {
     (heute.getMonth() === geburt.getMonth() && heute.getDate() < geburt.getDate());
   if (nochKeinGeburtstag) alter = alter - 1;
   return alter;
-}
-
-// Macht aus "2022-09-01" das deutsche Format "01.09.2022".
-function datumDeutsch(datum) {
-  if (!datum) return "";
-  const teile = datum.split("-"); // ["2022", "09", "01"]
-  return teile[2] + "." + teile[1] + "." + teile[0];
 }
 
 // Zeichnet die Tabelle mit allen Mitgliedern neu.
@@ -151,7 +139,7 @@ feld("mitglied-formular").addEventListener("submit", function (ereignis) {
 
   // Die Werte aus dem Formular einsammeln (trim() entfernt Leerzeichen am Rand).
   const mitglied = {
-    id: id || "m-" + Date.now(), // neue id, wenn noch keine da ist
+    id: id || neueId("m"), // neue id, wenn noch keine da ist
     vorname: feld("mitglied-vorname").value.trim(),
     nachname: feld("mitglied-nachname").value.trim(),
     geburtsdatum: feld("mitglied-geburtsdatum").value,
@@ -174,6 +162,12 @@ feld("mitglied-formular").addEventListener("submit", function (ereignis) {
   formularZuruecksetzen();
   mitgliederAnzeigen();
 });
+
+/*
+  Hinweis zum Löschen: Ein gelöschtes Mitglied verschwindet nur aus der
+  Mitgliederliste. In alten Diensten bleibt es als "gelöschtes Mitglied"
+  gezählt, damit die Anwesenheitszahlen im Dienstbuch stimmen.
+*/
 
 feld("mitglied-abbrechen").addEventListener("click", formularZuruecksetzen);
 
