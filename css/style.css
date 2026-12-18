@@ -456,3 +456,68 @@ dialog input::placeholder {
 .knopf-unauffaellig:hover {
   opacity: 1;
 }
+
+/* ---------- Kleine Bildschirme (iPhone) ----------
+   Alles hier drin gilt nur, wenn das Fenster höchstens 600 Pixel breit ist. */
+@media (max-width: 600px) {
+  .kopf {
+    padding: 0.75rem 1rem;
+  }
+
+  .kopf h1 {
+    font-size: 1.2rem;
+  }
+
+  /* Navigationsknöpfe dürfen in eine zweite Zeile rutschen */
+  .navigation {
+    flex-wrap: wrap;
+  }
+
+  .nav-knopf {
+    padding: 0.45rem 0.75rem;
+  }
+
+  main {
+    margin: 1rem auto;
+    padding: 0 0.75rem;
+  }
+
+  .bereich {
+    padding: 1rem;
+  }
+
+  .fuss {
+    padding: 0 0.75rem;
+  }
+
+  /* Breite Tabellen lassen sich seitlich wischen, statt die Seite zu sprengen */
+  .tabelle {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* Die Mitgliederliste hat nur drei Spalten, die passen auch so */
+  #mitglieder-tabelle {
+    display: table;
+    white-space: normal;
+  }
+
+  /* Profil-Angaben in zwei Spalten */
+  .profil {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Im aufgeklappten Profil darf der Text wieder umbrechen */
+  .tabelle .profil-zeile td {
+    white-space: normal;
+  }
+
+  /* Größere Schrift in Eingabefeldern: verhindert, dass das iPhone beim
+     Antippen automatisch hineinzoomt (passiert unter 16 Pixel). */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

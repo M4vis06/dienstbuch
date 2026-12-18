@@ -58,3 +58,10 @@ document.getElementById("import-datei").addEventListener("change", function (ere
 
 // Beim Start: den zuletzt geöffneten Bereich zeigen (sonst "mitglieder").
 bereichZeigen(localStorage.getItem("jf-letzter-bereich") || "mitglieder");
+
+// Offline-Speicher (Service Worker) anmelden, damit die App auf dem iPhone
+// auch ohne Internet startet. Das klappt nur über eine https-Adresse,
+// nicht beim Öffnen per Doppelklick. Dann passiert hier einfach nichts.
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js");
+}

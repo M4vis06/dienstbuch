@@ -22,6 +22,9 @@ Immer denselben Browser benutzen, denn die Daten liegen im Speicher dieses Brows
 | `js/auswertung.js` | Auswertung: Kennzahlen, Anwesenheit pro Mitglied, Dienste nach Art |
 | `js/verwaltung.js` | PIN-Sperre für den Bereich Verwaltung |
 | `js/app.js` | Steuerung: was beim Klicken passiert, z. B. Bereich wechseln |
+| `manifest.json` | Name, Farben und Icon der App für den iPhone-Home-Bildschirm |
+| `sw.js` | Service Worker: merkt sich die App-Dateien, damit sie offline startet |
+| `icons/` | App-Icon (icon.svg ist die Vorlage, die PNG-Bilder sind daraus gemacht) |
 | `.gitignore` | Sagt Git, welche Dateien es ignorieren soll |
 
 ## Verwaltung (mit PIN)
@@ -40,3 +43,11 @@ und `localStorage.removeItem("jf-admin-pin")` eingeben. Danach eine neue PIN fes
 
 Unten auf der Seite speichert **Backup speichern** eine JSON-Datei.
 Eingespielt wird sie in der Verwaltung mit **Backup laden**. Regelmäßig ein Backup machen!
+
+## Auf dem iPhone
+
+Dafür muss die App unter einer https-Adresse erreichbar sein. In Safari die Adresse öffnen,
+auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen. Die Daten auf dem iPhone sind getrennt
+von denen auf dem Mac. Abgleichen geht mit „Backup speichern“ und „Backup laden“ (z. B. per AirDrop).
+
+Wichtig: Kommt eine neue JavaScript-Datei dazu, muss sie in `sw.js` in die Liste `DATEIEN`.
