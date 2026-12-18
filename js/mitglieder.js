@@ -43,14 +43,29 @@ function alterBerechnen(geburtsdatum) {
   return alter;
 }
 
-// Die Abzeichen in Kurzform, z. B. "JF 1, JF 2, LS". Ohne Abzeichen: "–".
-function abzeichenKurz(m) {
-  const liste = [];
-  if (m.jf1) liste.push("JF 1");
-  if (m.jf2) liste.push("JF 2");
-  if (m.jf3) liste.push("JF 3");
-  if (m.leistungsspange) liste.push("LS");
-  return liste.length ? liste.join(", ") : "–";
+// Speichert nur die drei Kleidergrößen eines Mitglieds.
+// Das geht ohne PIN, direkt im aufgeklappten Profil.
+function groessenSpeichern(id, hose, jacke, handschuhe) {
+  const daten = datenLaden();
+  const m = daten.mitglieder.find(function (x) { return x.id === id; });
+  if (!m) return;
+
+  m.hose = hose.trim();
+  m.jacke = jacke.trim();
+  m.handschuhe = handschuhe.trim();
+  datenSpeichern(daten);
+}
+
+// Baut ein Eingabefeld mit Überschrift für die Größen im Profil.
+function groessenFeld(titel, wert) {
+  const label = document.createElement("label");
+  label.className = "profil-titel";
+  label.textContent = titel;
+  const eingabe = document.createElement("input");
+  eingabe.type = "text";
+  eingabe.value = wert || "";
+  label.appendChild(eingabe);
+  return { label: label, eingabe: eingabe };
 }
 
 // Baut die aufklappbare Profil-Zeile mit allen Angaben eines Mitglieds.
@@ -60,7 +75,7 @@ function profilZeile(m) {
   zeile.hidden = true; // erst beim Klick sichtbar
 
   const zelle = document.createElement("td");
-  zelle.colSpan = 4; // über alle vier Spalten der Tabelle
+  zelle.colSpan = 3; // über alle drei Spalten der Tabelle
   zeile.appendChild(zelle);
 
   // Jeder Eintrag: [Überschrift, Wert]
@@ -72,9 +87,6 @@ function profilZeile(m) {
     ["Jugendflamme 2", datumDeutsch(m.jf2 || "")],
     ["Jugendflamme 3", datumDeutsch(m.jf3 || "")],
     ["Leistungsspange", datumDeutsch(m.leistungsspange || "")],
-    ["Hose", m.hose || ""],
-    ["Jacke", m.jacke || ""],
-    ["Handschuhe", m.handschuhe || ""],
     ["Bemerkung", m.bemerkung]
   ];
 
@@ -92,6 +104,35 @@ function profilZeile(m) {
     raster.appendChild(kasten);
   });
   zelle.appendChild(raster);
+
+  // ----- Kleidergrößen: hier kann man sie ohne PIN ändern -----
+  const groessen = document.createElement("div");
+  groessen.className = "profil-groessen";
+
+  const hose = groessenFeld("Hose", m.hose);
+  const jacke = groessenFeld("Jacke", m.jacke);
+  const handschuhe = groessenFeld("Handschuhe", m.handschuhe);
+
+  const knopf = document.createElement("button");
+  knopf.textContent = "Größen speichern";
+  knopf.className = "knopf-haupt";
+
+  const meldung = document.createElement("span");
+  meldung.className = "leise";
+
+  knopf.addEventListener("click", function () {
+    groessenSpeichern(m.id, hose.eingabe.value, jacke.eingabe.value, handschuhe.eingabe.value);
+    meldung.textContent = "Gespeichert ✓";
+    // Nach 2 Sekunden (2000 Millisekunden) verschwindet die Meldung wieder.
+    setTimeout(function () { meldung.textContent = ""; }, 2000);
+  });
+
+  groessen.appendChild(hose.label);
+  groessen.appendChild(jacke.label);
+  groessen.appendChild(handschuhe.label);
+  groessen.appendChild(knopf);
+  groessen.appendChild(meldung);
+  zelle.appendChild(groessen);
 
   return zeile;
 }
@@ -117,7 +158,7 @@ function mitgliederAnzeigen() {
     const alter = alterBerechnen(m.geburtsdatum);
 
     // Nur zum Ansehen: ohne Knöpfe. Ein Klick klappt das Profil auf und zu.
-    const zeile = tabellenZeile([name, alter, abzeichenKurz(m), m.telefon]);
+    const zeile = tabellenZeile([name, alter, m.telefon]);
     const profil = profilZeile(m);
     zeile.className = "klickbar";
     zeile.addEventListener("click", function () {

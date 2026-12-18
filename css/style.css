@@ -283,6 +283,27 @@ button:hover,
   color: var(--text-leise);
 }
 
+/* Die Zeile mit den änderbaren Kleidergrößen */
+.profil-groessen {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.25rem 0.25rem;
+  border-top: 1px solid var(--rand);
+}
+
+.profil-groessen label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.profil-groessen input {
+  width: 110px;
+}
+
 /* ---------- Auswertung ---------- */
 
 /* Die Jahresauswahl rechts neben der Überschrift */
