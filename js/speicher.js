@@ -75,6 +75,7 @@ function datenExportieren() {
 
   // Merken, wann das letzte Backup war (für die monatliche Erinnerung).
   localStorage.setItem("jf-letztes-backup", heute);
+  backupDatumMerken(heute); // auch in der Cloud, für alle Geräte (erinnerung.js)
   link.click();
   URL.revokeObjectURL(link.href);
 }
