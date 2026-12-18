@@ -27,6 +27,7 @@ const DATEIEN = [
   "./css/style.css",
   "./js/supabase.js",
   "./js/hilfen.js",
+  "./js/datumsfeld.js",
   "./js/speicher.js",
   "./js/mitglieder.js",
   "./js/ausbilder.js",
