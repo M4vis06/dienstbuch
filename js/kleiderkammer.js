@@ -18,9 +18,27 @@
     bemerkung: "Reißverschluss kaputt",
     angefordertAm: "2026-12-18",
     erledigt: false,          // true = herausgegeben
-    ausgegebenAm: ""          // Datum der Ausgabe
+    ausgegebenAm: "",         // Datum der Ausgabe
+    zurueckgegeben: false     // true = alte Kleidung wurde zurückgegeben
   }
+
+  Eine Anfrage ist ganz fertig, wenn das neue Teil ausgegeben UND das alte
+  zurückgegeben ist. Vorher bleibt sie in den Listen sichtbar.
 */
+
+// Ist eine Anfrage komplett abgeschlossen?
+function kleidungFertig(k) {
+  return !!k.erledigt && !!k.zurueckgegeben;
+}
+
+// Haken "Alte zurück" setzen oder entfernen.
+function kleidungZurueck(id, zurueck) {
+  const daten = datenLaden();
+  const k = daten.kleidung.find(function (x) { return x.id === id; });
+  if (!k) return;
+  k.zurueckgegeben = zurueck;
+  datenSpeichern(daten);
+}
 
 const ARTIKEL = ["Hose", "Jacke", "Handschuhe", "Helm", "T-Shirt", "Pullover", "Sonstiges"];
 
@@ -38,7 +56,8 @@ function kleidungAnfordern(mitgliedId, artikel, groesse, bemerkung) {
     bemerkung: bemerkung.trim(),
     angefordertAm: heuteAlsText(),
     erledigt: false,
-    ausgegebenAm: ""
+    ausgegebenAm: "",
+    zurueckgegeben: false
   });
   datenSpeichern(daten);
 }
@@ -78,12 +97,16 @@ function kleidungText(k) {
   return text;
 }
 
-// Ein Kästchen zum Abhaken mit Text daneben.
+// Eine Zeile im Profil: Haken "ausgegeben" mit Text, daneben Haken "Alte zurück".
 function kleidungHaken(k, nachher) {
+  const reihe = document.createElement("div");
+  reihe.className = "kleidung-reihe";
+
   const label = document.createElement("label");
   label.className = "haken kleidung-eintrag" + (k.erledigt ? " erledigt" : "");
   const kaestchen = document.createElement("input");
   kaestchen.type = "checkbox";
+  kaestchen.title = "Ausgegeben";
   kaestchen.checked = !!k.erledigt;
   kaestchen.addEventListener("change", function () {
     kleidungAbhaken(k.id, kaestchen.checked);
@@ -91,7 +114,22 @@ function kleidungHaken(k, nachher) {
   });
   label.appendChild(kaestchen);
   label.appendChild(document.createTextNode(" " + kleidungText(k)));
-  return label;
+  reihe.appendChild(label);
+
+  const zurueck = document.createElement("label");
+  zurueck.className = "haken leise";
+  const kaestchen2 = document.createElement("input");
+  kaestchen2.type = "checkbox";
+  kaestchen2.checked = !!k.zurueckgegeben;
+  kaestchen2.addEventListener("change", function () {
+    kleidungZurueck(k.id, kaestchen2.checked);
+    nachher();
+  });
+  zurueck.appendChild(kaestchen2);
+  zurueck.appendChild(document.createTextNode(" Alte zurück"));
+  reihe.appendChild(zurueck);
+
+  return reihe;
 }
 
 
@@ -113,8 +151,8 @@ function kleidungImProfil(m, groessenEingaben) {
     bereich.appendChild(titel);
 
     const anfragen = datenLaden().kleidung.filter(function (k) { return k.mitgliedId === m.id; });
-    const offen = anfragen.filter(function (k) { return !k.erledigt; });
-    const fertig = anfragen.filter(function (k) { return k.erledigt; })
+    const offen = anfragen.filter(function (k) { return !kleidungFertig(k); });
+    const fertig = anfragen.filter(kleidungFertig)
       .sort(function (a, b) { return b.ausgegebenAm.localeCompare(a.ausgegebenAm); });
 
     if (anfragen.length === 0) {
@@ -124,7 +162,7 @@ function kleidungImProfil(m, groessenEingaben) {
       bereich.appendChild(leer);
     }
     offen.forEach(function (k) { bereich.appendChild(kleidungHaken(k, nachAbhaken)); });
-    // Die letzten drei ausgegebenen Teile, damit man einen Haken zurücknehmen kann.
+    // Die letzten drei ganz fertigen Teile, damit man einen Haken zurücknehmen kann.
     fertig.slice(0, 3).forEach(function (k) { bereich.appendChild(kleidungHaken(k, nachAbhaken)); });
 
     // Knopf öffnet das kleine Formular.
@@ -254,9 +292,12 @@ function kleiderkammerAnzeigen() {
   });
   feld("kleidung-leer").hidden = offen.length > 0;
 
-  // 2. Liste aller Anfragen (offene zuerst, dann nach Name).
-  const liste = (alleZeigen ? daten.kleidung : offen).slice().sort(function (a, b) {
-    if (a.erledigt !== b.erledigt) return a.erledigt ? 1 : -1;
+  // 2. Liste der Anfragen: alles, was noch nicht ganz fertig ist
+  //    (Teil noch nicht ausgegeben ODER alte Kleidung noch nicht zurück).
+  const nichtFertig = daten.kleidung.filter(function (k) { return !kleidungFertig(k); });
+  const liste = (alleZeigen ? daten.kleidung : nichtFertig).slice().sort(function (a, b) {
+    if (kleidungFertig(a) !== kleidungFertig(b)) return kleidungFertig(a) ? 1 : -1;
+    if (!!a.erledigt !== !!b.erledigt) return a.erledigt ? 1 : -1;
     return name(a).localeCompare(name(b));
   });
 
@@ -264,7 +305,17 @@ function kleiderkammerAnzeigen() {
   tbody.innerHTML = "";
   liste.forEach(function (k) {
     const zeile = document.createElement("tr");
-    if (k.erledigt) zeile.className = "erledigt";
+    if (kleidungFertig(k)) zeile.className = "erledigt";
+
+    // Haken "Alte zurück"
+    const zurueck = document.createElement("input");
+    zurueck.type = "checkbox";
+    zurueck.checked = !!k.zurueckgegeben;
+    zurueck.title = "Alte Kleidung zurückgegeben";
+    zurueck.addEventListener("change", function () {
+      kleidungZurueck(k.id, zurueck.checked);
+      kleiderkammerAnzeigen();
+    });
 
     const haken = document.createElement("input");
     haken.type = "checkbox";
@@ -286,10 +337,16 @@ function kleiderkammerAnzeigen() {
     const ersteZelle = document.createElement("td");
     ersteZelle.appendChild(haken);
     zeile.appendChild(ersteZelle);
-    zellen.forEach(function (text) {
+    zellen.forEach(function (text, nummer) {
       const zelle = document.createElement("td");
       zelle.textContent = text;
       zeile.appendChild(zelle);
+      // Nach der Spalte "Ausgegeben" kommt der Haken "Alte zurück".
+      if (nummer === 4) {
+        const zurueckZelle = document.createElement("td");
+        zurueckZelle.appendChild(zurueck);
+        zeile.appendChild(zurueckZelle);
+      }
     });
 
     // Löschen nur in der geöffneten Verwaltung.

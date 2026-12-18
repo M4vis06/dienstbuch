@@ -244,6 +244,7 @@ create table if not exists public.kleidung (
   "angefordertAm"  text not null default '',
   erledigt         boolean not null default false,
   "ausgegebenAm"   text not null default '',
+  zurueckgegeben   boolean not null default false,
   geaendert_am     timestamptz not null default now()
 );
 

@@ -16,6 +16,7 @@ create table if not exists public.kleidung (
   "angefordertAm"  text not null default '',
   erledigt         boolean not null default false,
   "ausgegebenAm"   text not null default '',
+  zurueckgegeben   boolean not null default false,
   geaendert_am     timestamptz not null default now()
 );
 
@@ -34,3 +35,7 @@ drop policy if exists "Team ändert" on public.kleidung;
 create policy "Team ändert" on public.kleidung for update to authenticated using (public.ist_team());
 drop policy if exists "Admin löscht" on public.kleidung;
 create policy "Admin löscht" on public.kleidung for delete to authenticated using (public.ist_admin());
+
+-- Nachtrag: Haken "Alte Kleidung zurückgegeben".
+-- (Wer die Tabelle schon angelegt hat, bekommt die Spalte hiermit dazu.)
+alter table public.kleidung add column if not exists zurueckgegeben boolean not null default false;

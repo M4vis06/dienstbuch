@@ -33,7 +33,7 @@ const SPALTEN = {
             "bemerkung", "anwesend", "terminId"],
   termine: ["id", "datum", "bis", "beginn", "ende", "titel", "faelltAus", "notiz"],
   kleidung: ["id", "mitgliedId", "artikel", "groesse", "bemerkung", "angefordertAm",
-             "erledigt", "ausgegebenAm"]
+             "erledigt", "ausgegebenAm", "zurueckgegeben"]
 };
 const TABELLEN = Object.keys(SPALTEN);
 const FEHLENDE_TABELLEN = {}; // Tabellen, die in der Datenbank noch nicht angelegt sind

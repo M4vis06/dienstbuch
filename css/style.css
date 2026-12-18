@@ -766,3 +766,11 @@ body.gesperrt > .fuss {
   margin: 0.25rem 0 0 1.25rem;
   line-height: 1.7;
 }
+
+/* Profil: Zeile mit "ausgegeben" und "Alte zurück" nebeneinander */
+.kleidung-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+}
