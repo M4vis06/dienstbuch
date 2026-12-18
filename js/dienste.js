@@ -6,8 +6,8 @@
   {
     id: "d-1734550000000",
     datum: "2026-12-18",
-    beginn: "18:00",
-    ende: "20:00",
+    beginn: "17:00",
+    ende: "19:00",
     art: "Übungsdienst",
     thema: "Knoten und Stiche",
     ort: "Gerätehaus",
