@@ -16,12 +16,26 @@ Immer denselben Browser benutzen, denn die Daten liegen im Speicher dieses Brows
 | `css/style.css` | Aussehen im Dark Mode (Farben, Schriften, Abstände) |
 | `js/hilfen.js` | Kleine Helfer, die mehrere Dateien brauchen (z. B. Datum auf Deutsch) |
 | `js/speicher.js` | Daten im Browser speichern und laden, Backup Export/Import |
-| `js/mitglieder.js` | Mitgliederliste: anlegen, anzeigen, bearbeiten, löschen |
+| `js/mitglieder.js` | Mitglieder anzeigen und in der Verwaltung pflegen |
+| `js/ausbilder.js` | Ausbilder in der Verwaltung pflegen |
 | `js/dienste.js` | Dienstbuch: Dienste eintragen, Anwesenheit abhaken, bearbeiten, löschen |
+| `js/verwaltung.js` | PIN-Sperre für den Bereich Verwaltung |
 | `js/app.js` | Steuerung: was beim Klicken passiert, z. B. Bereich wechseln |
 | `.gitignore` | Sagt Git, welche Dateien es ignorieren soll |
 
+## Verwaltung (mit PIN)
+
+Unten rechts ist ein kleines Schloss. Beim ersten Klick legst du eine PIN fest,
+danach fragt es jedes Mal danach. In der Verwaltung pflegst du Mitglieder und
+Ausbilder und kannst ein Backup einspielen. Nach dem Neuladen ist sie wieder gesperrt.
+
+Die PIN ist ein Sichtschutz, kein echter Schutz: Wer sich auskennt, kommt
+im Browser auch ohne PIN an die Daten.
+
+**PIN vergessen?** In Safari unter „Entwickeln“ die „JavaScript-Konsole“ öffnen
+und `localStorage.removeItem("jf-admin-pin")` eingeben. Danach eine neue PIN festlegen.
+
 ## Datensicherung
 
-Unten auf der Seite: **Backup speichern** lädt eine JSON-Datei herunter,
-**Backup laden** spielt sie wieder ein. Regelmäßig ein Backup machen!
+Unten auf der Seite speichert **Backup speichern** eine JSON-Datei.
+Eingespielt wird sie in der Verwaltung mit **Backup laden**. Regelmäßig ein Backup machen!

@@ -3,7 +3,7 @@
   index.html – die Startseite der App.
   Hier steht, WAS auf der Seite zu sehen ist (Überschriften, Knöpfe, Bereiche).
   Wie es aussieht, steht in css/style.css.
-  Was passiert, wenn man klickt, steht in js/app.js und js/speicher.js.
+  Was passiert, wenn man klickt, steht in den Dateien im Ordner js/.
 -->
 <html lang="de">
 <head>
@@ -23,48 +23,16 @@
       <button class="nav-knopf aktiv" data-bereich="mitglieder">Mitglieder</button>
       <button class="nav-knopf" data-bereich="dienste">Dienste</button>
       <button class="nav-knopf" data-bereich="auswertung">Auswertung</button>
+      <!-- Dieser Knopf erscheint erst, wenn die Verwaltung mit der PIN entsperrt ist -->
+      <button class="nav-knopf" data-bereich="verwaltung" id="nav-verwaltung" hidden>Verwaltung</button>
     </nav>
   </header>
 
   <main>
-    <!-- Bereich 1: Mitglieder -->
+    <!-- Bereich 1: Mitglieder (nur zum Ansehen) -->
     <section id="mitglieder" class="bereich">
-      <h2>Mitglieder</h2>
-
-      <!-- Formular zum Anlegen und Bearbeiten -->
-      <h3 id="mitglied-formular-titel">Neues Mitglied</h3>
-      <form id="mitglied-formular" class="formular">
-        <!-- Verstecktes Feld: enthält die ID, wenn wir ein Mitglied bearbeiten -->
-        <input type="hidden" id="mitglied-id">
-
-        <label>Vorname *
-          <input type="text" id="mitglied-vorname" required>
-        </label>
-        <label>Nachname *
-          <input type="text" id="mitglied-nachname" required>
-        </label>
-        <label>Geburtsdatum
-          <input type="date" id="mitglied-geburtsdatum">
-        </label>
-        <label>Eintrittsdatum
-          <input type="date" id="mitglied-eintritt">
-        </label>
-        <label>Telefon (Eltern)
-          <input type="tel" id="mitglied-telefon">
-        </label>
-        <label class="ganze-breite">Bemerkung
-          <textarea id="mitglied-bemerkung" rows="2"></textarea>
-        </label>
-
-        <div class="formular-knoepfe">
-          <button type="submit" class="knopf-haupt">Speichern</button>
-          <button type="button" id="mitglied-abbrechen" hidden>Abbrechen</button>
-        </div>
-      </form>
-
-      <!-- Liste aller Mitglieder -->
-      <h3>Mitgliederliste (<span id="mitglieder-anzahl">0</span>)</h3>
-      <p id="mitglieder-leer" class="leise">Noch keine Mitglieder eingetragen.</p>
+      <h2>Mitglieder (<span id="mitglieder-anzahl">0</span>)</h2>
+      <p id="mitglieder-leer" class="leise">Noch keine Mitglieder eingetragen. Mitglieder legst du in der Verwaltung an.</p>
       <table id="mitglieder-tabelle" class="tabelle" hidden>
         <thead>
           <tr>
@@ -72,7 +40,6 @@
             <th>Alter</th>
             <th>Eintritt</th>
             <th>Telefon</th>
-            <th></th>
           </tr>
         </thead>
         <!-- Die Zeilen füllt js/mitglieder.js automatisch -->
@@ -115,7 +82,8 @@
           <input type="text" id="dienst-ort" placeholder="z. B. Gerätehaus">
         </label>
         <label>Ausbilder
-          <input type="text" id="dienst-ausbilder">
+          <!-- Die Auswahl füllt js/dienste.js mit den Ausbildern aus der Verwaltung -->
+          <select id="dienst-ausbilder"></select>
         </label>
         <label class="ganze-breite">Bemerkung
           <textarea id="dienst-bemerkung" rows="2"></textarea>
@@ -162,24 +130,141 @@
       <h2>Auswertung</h2>
       <p>Hier sehen wir später, wer wie oft bei den Diensten war.</p>
     </section>
+
+    <!-- Bereich 4: Verwaltung (nur mit PIN erreichbar) -->
+    <section id="verwaltung" class="bereich" hidden>
+      <div class="kopf-zeile">
+        <h2>Verwaltung</h2>
+        <div class="knopf-reihe">
+          <button type="button" id="pin-aendern">PIN ändern</button>
+          <button type="button" id="verwaltung-sperren" class="knopf-haupt">Sperren</button>
+        </div>
+      </div>
+
+      <!-- ===== Mitglieder verwalten ===== -->
+      <h3 id="mitglied-formular-titel">Neues Mitglied</h3>
+      <form id="mitglied-formular" class="formular">
+        <!-- Verstecktes Feld: enthält die ID, wenn wir ein Mitglied bearbeiten -->
+        <input type="hidden" id="mitglied-id">
+
+        <label>Vorname *
+          <input type="text" id="mitglied-vorname" required>
+        </label>
+        <label>Nachname *
+          <input type="text" id="mitglied-nachname" required>
+        </label>
+        <label>Geburtsdatum
+          <input type="date" id="mitglied-geburtsdatum">
+        </label>
+        <label>Eintrittsdatum
+          <input type="date" id="mitglied-eintritt">
+        </label>
+        <label>Telefon (Eltern)
+          <input type="tel" id="mitglied-telefon">
+        </label>
+        <label class="ganze-breite">Bemerkung
+          <textarea id="mitglied-bemerkung" rows="2"></textarea>
+        </label>
+
+        <div class="formular-knoepfe">
+          <button type="submit" class="knopf-haupt">Speichern</button>
+          <button type="button" id="mitglied-abbrechen" hidden>Abbrechen</button>
+        </div>
+      </form>
+
+      <table id="verwaltung-mitglieder-tabelle" class="tabelle abstand-oben" hidden>
+        <thead>
+          <tr>
+            <th>Mitglied</th>
+            <th>Alter</th>
+            <th>Telefon</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="verwaltung-mitglieder-zeilen"></tbody>
+      </table>
+
+      <hr class="trenner">
+
+      <!-- ===== Ausbilder verwalten ===== -->
+      <h3 id="ausbilder-formular-titel">Neuer Ausbilder</h3>
+      <form id="ausbilder-formular" class="formular">
+        <input type="hidden" id="ausbilder-id">
+
+        <label>Vorname *
+          <input type="text" id="ausbilder-vorname" required>
+        </label>
+        <label>Nachname *
+          <input type="text" id="ausbilder-nachname" required>
+        </label>
+        <label>Funktion
+          <input type="text" id="ausbilder-funktion" placeholder="z. B. Jugendwart, Betreuer">
+        </label>
+        <label>Telefon
+          <input type="tel" id="ausbilder-telefon">
+        </label>
+
+        <div class="formular-knoepfe">
+          <button type="submit" class="knopf-haupt">Speichern</button>
+          <button type="button" id="ausbilder-abbrechen" hidden>Abbrechen</button>
+        </div>
+      </form>
+
+      <p id="ausbilder-leer" class="leise abstand-oben">Noch keine Ausbilder eingetragen.</p>
+      <table id="ausbilder-tabelle" class="tabelle abstand-oben" hidden>
+        <thead>
+          <tr>
+            <th>Ausbilder</th>
+            <th>Funktion</th>
+            <th>Telefon</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="ausbilder-zeilen"></tbody>
+      </table>
+
+      <hr class="trenner">
+
+      <!-- ===== Backup einspielen ===== -->
+      <h3>Backup einspielen</h3>
+      <p class="leise">Ersetzt alle aktuellen Daten durch die Daten aus einer Backup-Datei.</p>
+      <label class="knopf-label">
+        Backup laden (Import)
+        <input type="file" id="import-datei" accept=".json,application/json" hidden>
+      </label>
+    </section>
   </main>
 
-  <!-- Fußzeile mit Datensicherung -->
+  <!-- Fußzeile: Backup speichern und der unauffällige Zugang zur Verwaltung -->
   <footer class="fuss">
     <span>Datensicherung:</span>
     <button id="export-knopf">Backup speichern (Export)</button>
-    <label class="knopf-label">
-      Backup laden (Import)
-      <input type="file" id="import-datei" accept=".json,application/json" hidden>
-    </label>
+    <button id="verwaltung-oeffnen" class="knopf-unauffaellig" title="Verwaltung">&#128274;</button>
   </footer>
+
+  <!-- Fenster für die PIN-Eingabe. <dialog> ist ein eingebautes Popup-Fenster. -->
+  <dialog id="pin-dialog">
+    <form id="pin-formular" method="dialog">
+      <h3 id="pin-titel">PIN eingeben</h3>
+      <p id="pin-hinweis" class="leise"></p>
+      <input type="password" id="pin-eingabe" inputmode="numeric" autocomplete="off"
+             pattern="[0-9]{4,8}" placeholder="4 bis 8 Ziffern" required>
+      <p id="pin-fehler" class="fehler" hidden></p>
+      <div class="formular-knoepfe">
+        <button type="submit" class="knopf-haupt">OK</button>
+        <button type="button" id="pin-abbrechen">Abbrechen</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- Die Skripte kommen ganz unten, damit die Seite schon geladen ist. -->
   <!-- Reihenfolge ist wichtig: Hilfen und Speicher zuerst, app.js zuletzt -->
   <script src="js/hilfen.js"></script>
   <script src="js/speicher.js"></script>
   <script src="js/mitglieder.js"></script>
+  <script src="js/ausbilder.js"></script>
   <script src="js/dienste.js"></script>
+  <script src="js/verwaltung.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

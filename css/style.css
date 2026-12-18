@@ -243,6 +243,76 @@ button:hover,
   text-align: right;
 }
 
+/* ---------- Verwaltung ---------- */
+
+/* Überschrift links, Knöpfe rechts in einer Zeile */
+.kopf-zeile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.kopf-zeile h2 {
+  margin: 0;
+}
+
+.knopf-reihe {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Trennlinie zwischen Mitgliedern, Ausbildern und Backup */
+.trenner {
+  border: none;
+  border-top: 1px solid var(--rand);
+  margin: 2rem 0 0 0;
+}
+
+.abstand-oben {
+  margin-top: 1rem;
+}
+
+/* ---------- PIN-Fenster ---------- */
+dialog {
+  background: var(--flaeche);
+  color: var(--text);
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+  padding: 1.5rem;
+  width: 280px;
+}
+
+/* Der abgedunkelte Hintergrund hinter dem Fenster */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+dialog h3 {
+  margin-top: 0;
+}
+
+dialog input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 1.4rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Der graue Hinweistext im leeren Feld soll normal aussehen */
+dialog input::placeholder {
+  font-size: 0.9rem;
+  letter-spacing: normal;
+}
+
+.fehler {
+  color: var(--rot);
+  margin-top: 0;
+}
+
 /* ---------- Fußzeile mit Export/Import ---------- */
 .fuss {
   max-width: 900px;
@@ -253,4 +323,16 @@ button:hover,
   gap: 0.5rem;
   flex-wrap: wrap;
   color: var(--text-leise);
+}
+
+/* Das kleine Schloss: ganz rechts, kaum sichtbar, bis man mit der Maus drauf zeigt */
+.knopf-unauffaellig {
+  margin-left: auto;
+  background: transparent;
+  border-color: transparent;
+  opacity: 0.35;
+}
+
+.knopf-unauffaellig:hover {
+  opacity: 1;
 }

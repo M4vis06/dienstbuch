@@ -5,6 +5,11 @@
 
 // Zeigt einen Bereich (z. B. "dienste") und versteckt die anderen.
 function bereichZeigen(name) {
+  // Die Verwaltung gibt es nur, wenn sie mit der PIN entsperrt wurde.
+  if (name === "verwaltung" && !verwaltungEntsperrt()) {
+    name = "mitglieder";
+  }
+
   // Alle Bereiche durchgehen: nur der gewählte bleibt sichtbar.
   document.querySelectorAll(".bereich").forEach(function (bereich) {
     bereich.hidden = bereich.id !== name;
@@ -21,7 +26,10 @@ function bereichZeigen(name) {
   }
 
   // Merken, welcher Bereich offen war (für das nächste Öffnen).
-  localStorage.setItem("jf-letzter-bereich", name);
+  // Die Verwaltung merken wir uns nicht, sie ist nach dem Neuladen gesperrt.
+  if (name !== "verwaltung") {
+    localStorage.setItem("jf-letzter-bereich", name);
+  }
 }
 
 // Jedem Navigationsknopf sagen, was beim Klick passieren soll.
@@ -34,7 +42,7 @@ document.querySelectorAll(".nav-knopf").forEach(function (knopf) {
 // Export-Knopf
 document.getElementById("export-knopf").addEventListener("click", datenExportieren);
 
-// Import: sobald eine Datei ausgewählt wurde, einlesen.
+// Import (in der Verwaltung): sobald eine Datei ausgewählt wurde, einlesen.
 document.getElementById("import-datei").addEventListener("change", function (ereignis) {
   const datei = ereignis.target.files[0];
   if (datei) {

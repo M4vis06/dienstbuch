@@ -17,6 +17,7 @@ function leereDaten() {
   return {
     version: 1,
     mitglieder: [], // Liste der Mitglieder
+    ausbilder: [],  // Liste der Ausbilder
     dienste: []     // Liste der Dienste
   };
 }
@@ -27,7 +28,14 @@ function datenLaden() {
   if (text === null) {
     return leereDaten(); // noch nie gespeichert
   }
-  return JSON.parse(text); // Text wieder in ein JavaScript-Objekt umwandeln
+  const daten = JSON.parse(text); // Text wieder in ein JavaScript-Objekt umwandeln
+
+  // Ältere Daten (und Backups) kennen die Ausbilder noch nicht.
+  // Dann ergänzen wir eine leere Liste, damit nichts kaputtgeht.
+  if (!Array.isArray(daten.ausbilder)) {
+    daten.ausbilder = [];
+  }
+  return daten;
 }
 
 // Daten in den localStorage schreiben.

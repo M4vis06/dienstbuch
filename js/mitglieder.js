@@ -1,6 +1,6 @@
 /*
-  mitglieder.js – alles rund um die Mitgliederliste:
-  anlegen, anzeigen, bearbeiten und löschen.
+  mitglieder.js – alles rund um die Mitglieder:
+  anzeigen (Bereich "Mitglieder") und pflegen (Bereich "Verwaltung").
 
   Ein Mitglied ist ein Objekt wie dieses:
   {
@@ -12,6 +12,10 @@
     telefon: "0170 1234567",
     bemerkung: ""
   }
+
+  Hinweis zum Löschen: Ein gelöschtes Mitglied verschwindet nur aus der
+  Mitgliederliste. In alten Diensten bleibt es als "gelöschtes Mitglied"
+  gezählt, damit die Anwesenheitszahlen im Dienstbuch stimmen.
 */
 
 // Rechnet aus einem Geburtsdatum ("2013-04-02") das Alter in Jahren aus.
@@ -28,62 +32,33 @@ function alterBerechnen(geburtsdatum) {
   return alter;
 }
 
-// Zeichnet die Tabelle mit allen Mitgliedern neu.
+// Zeichnet beide Mitglieder-Tabellen neu: die einfache Liste im Bereich
+// "Mitglieder" und die Liste mit Knöpfen in der Verwaltung.
 function mitgliederAnzeigen() {
-  const daten = datenLaden();
-
-  // Nach Nachname, dann Vorname sortieren.
-  const liste = daten.mitglieder.slice().sort(function (a, b) {
-    return (a.nachname + a.vorname).localeCompare(b.nachname + b.vorname, "de");
-  });
+  const liste = nachNameSortiert(datenLaden().mitglieder);
 
   feld("mitglieder-anzahl").textContent = liste.length;
   feld("mitglieder-leer").hidden = liste.length > 0;
   feld("mitglieder-tabelle").hidden = liste.length === 0;
+  feld("verwaltung-mitglieder-tabelle").hidden = liste.length === 0;
 
-  const tbody = feld("mitglieder-zeilen");
-  tbody.innerHTML = ""; // alte Zeilen entfernen
+  const ansicht = feld("mitglieder-zeilen");
+  const verwaltung = feld("verwaltung-mitglieder-zeilen");
+  ansicht.innerHTML = "";    // alte Zeilen entfernen
+  verwaltung.innerHTML = "";
 
   liste.forEach(function (m) {
-    const zeile = document.createElement("tr");
+    const name = m.nachname + ", " + m.vorname;
+    const alter = alterBerechnen(m.geburtsdatum);
 
-    // Jede Zelle einzeln mit textContent füllen. Das ist sicher, auch wenn
-    // jemand seltsame Zeichen wie < oder > in einen Namen schreibt.
-    [
-      m.nachname + ", " + m.vorname,
-      alterBerechnen(m.geburtsdatum),
-      datumDeutsch(m.eintritt),
-      m.telefon
-    ].forEach(function (inhalt) {
-      const zelle = document.createElement("td");
-      zelle.textContent = inhalt;
-      zeile.appendChild(zelle);
-    });
+    // Nur zum Ansehen: ohne Knöpfe
+    ansicht.appendChild(tabellenZeile([name, alter, datumDeutsch(m.eintritt), m.telefon]));
 
-    // Letzte Zelle: Knöpfe zum Bearbeiten und Löschen.
-    const aktionen = document.createElement("td");
-    aktionen.className = "aktionen";
-
-    const bearbeiten = document.createElement("button");
-    bearbeiten.textContent = "Bearbeiten";
-    bearbeiten.className = "knopf-klein";
-    bearbeiten.addEventListener("click", function () {
-      mitgliedBearbeiten(m.id);
-    });
-
-    const loeschen = document.createElement("button");
-    loeschen.textContent = "Löschen";
-    loeschen.className = "knopf-klein";
-    loeschen.addEventListener("click", function () {
-      mitgliedLoeschen(m.id);
-    });
-
-    aktionen.appendChild(bearbeiten);
-    aktionen.append(" ");
-    aktionen.appendChild(loeschen);
-    zeile.appendChild(aktionen);
-
-    tbody.appendChild(zeile);
+    // In der Verwaltung: mit Knöpfen zum Bearbeiten und Löschen
+    verwaltung.appendChild(tabellenZeile([name, alter, m.telefon], [
+      { text: "Bearbeiten", beiKlick: function () { mitgliedBearbeiten(m.id); } },
+      { text: "Löschen", beiKlick: function () { mitgliedLoeschen(m.id); } }
+    ]));
   });
 }
 
@@ -110,6 +85,7 @@ function mitgliedBearbeiten(id) {
 
   feld("mitglied-formular-titel").textContent = "Mitglied bearbeiten";
   feld("mitglied-abbrechen").hidden = false;
+  feld("mitglied-formular-titel").scrollIntoView({ behavior: "smooth" });
   feld("mitglied-vorname").focus();
 }
 
@@ -162,12 +138,6 @@ feld("mitglied-formular").addEventListener("submit", function (ereignis) {
   formularZuruecksetzen();
   mitgliederAnzeigen();
 });
-
-/*
-  Hinweis zum Löschen: Ein gelöschtes Mitglied verschwindet nur aus der
-  Mitgliederliste. In alten Diensten bleibt es als "gelöschtes Mitglied"
-  gezählt, damit die Anwesenheitszahlen im Dienstbuch stimmen.
-*/
 
 feld("mitglied-abbrechen").addEventListener("click", formularZuruecksetzen);
 

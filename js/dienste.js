@@ -140,6 +140,40 @@ function diensteAnzeigen() {
   });
 }
 
+// Füllt die Ausbilder-Auswahl mit den Ausbildern aus der Verwaltung.
+// "gewaehlt" ist der Name, der ausgewählt sein soll.
+function ausbilderAuswahlAufbauen(gewaehlt) {
+  const auswahl = feld("dienst-ausbilder");
+  auswahl.innerHTML = "";
+
+  // Namen aller Ausbilder, z. B. ["Mavis Muster", "Tom Beispiel"]
+  const namen = nachNameSortiert(datenLaden().ausbilder).map(function (a) {
+    return a.vorname + " " + a.nachname;
+  });
+
+  // Ein alter Dienst kann einen Namen haben, den es in der Liste nicht mehr
+  // gibt (Ausbilder gelöscht). Dann nehmen wir ihn trotzdem auf, damit er
+  // beim Speichern nicht verloren geht.
+  if (gewaehlt && !namen.includes(gewaehlt)) {
+    namen.push(gewaehlt);
+  }
+
+  // Erste Möglichkeit: kein Ausbilder
+  const leer = document.createElement("option");
+  leer.value = "";
+  leer.textContent = namen.length ? "– bitte wählen –" : "– erst in der Verwaltung anlegen –";
+  auswahl.appendChild(leer);
+
+  namen.forEach(function (name) {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    auswahl.appendChild(option);
+  });
+
+  auswahl.value = gewaehlt || "";
+}
+
 // Formular leeren. Das Datum wird auf heute gesetzt, das spart Tipparbeit.
 function dienstFormularZuruecksetzen() {
   feld("dienst-formular").reset();
@@ -147,6 +181,7 @@ function dienstFormularZuruecksetzen() {
   feld("dienst-datum").value = heuteAlsText();
   feld("dienst-formular-titel").textContent = "Neuer Dienst";
   feld("dienst-abbrechen").hidden = true;
+  ausbilderAuswahlAufbauen("");
   anwesenheitAufbauen([]);
 }
 
@@ -162,7 +197,7 @@ function dienstBearbeiten(id) {
   feld("dienst-art").value = d.art;
   feld("dienst-thema").value = d.thema;
   feld("dienst-ort").value = d.ort;
-  feld("dienst-ausbilder").value = d.ausbilder;
+  ausbilderAuswahlAufbauen(d.ausbilder);
   feld("dienst-bemerkung").value = d.bemerkung;
   anwesenheitAufbauen(d.anwesend);
 
@@ -210,7 +245,7 @@ feld("dienst-formular").addEventListener("submit", function (ereignis) {
     art: feld("dienst-art").value,
     thema: feld("dienst-thema").value.trim(),
     ort: feld("dienst-ort").value.trim(),
-    ausbilder: feld("dienst-ausbilder").value.trim(),
+    ausbilder: feld("dienst-ausbilder").value,
     bemerkung: feld("dienst-bemerkung").value.trim(),
     anwesend: angehakteIds().concat(alteGeloeschte)
   };
@@ -244,9 +279,10 @@ feld("keiner-anwesend").addEventListener("click", function () {
 });
 
 // Wird von app.js aufgerufen, wenn man zum Bereich "Dienste" wechselt.
-// So erscheinen neu angelegte Mitglieder sofort in der Anwesenheitsliste,
-// ohne dass schon gesetzte Haken verloren gehen.
+// So erscheinen neu angelegte Mitglieder und Ausbilder sofort im Formular,
+// ohne dass schon gesetzte Haken oder die Auswahl verloren gehen.
 function diensteAktualisieren() {
+  ausbilderAuswahlAufbauen(feld("dienst-ausbilder").value);
   anwesenheitAufbauen(angehakteIds());
   diensteAnzeigen();
 }
