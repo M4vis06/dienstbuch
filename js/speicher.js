@@ -1,0 +1,84 @@
+/*
+  speicher.js – alles rund ums Speichern der Daten.
+
+  Die Daten liegen im "localStorage" des Browsers. Das ist ein kleiner
+  Speicher, den jede Webseite im Browser bekommt. Er bleibt erhalten,
+  auch wenn man den Browser schließt.
+
+  Wichtig: Der localStorage gehört zu EINEM Browser auf EINEM Rechner.
+  Deshalb gibt es Export/Import als Backup-Datei.
+*/
+
+// Unter diesem Namen legen wir unsere Daten im localStorage ab.
+const SPEICHER_SCHLUESSEL = "jf-dienstbuch";
+
+// So sehen die Daten aus, wenn noch nichts gespeichert ist.
+function leereDaten() {
+  return {
+    version: 1,
+    mitglieder: [], // Liste der Mitglieder
+    dienste: []     // Liste der Dienste
+  };
+}
+
+// Daten aus dem localStorage holen.
+function datenLaden() {
+  const text = localStorage.getItem(SPEICHER_SCHLUESSEL);
+  if (text === null) {
+    return leereDaten(); // noch nie gespeichert
+  }
+  return JSON.parse(text); // Text wieder in ein JavaScript-Objekt umwandeln
+}
+
+// Daten in den localStorage schreiben.
+function datenSpeichern(daten) {
+  const text = JSON.stringify(daten); // Objekt in Text umwandeln
+  localStorage.setItem(SPEICHER_SCHLUESSEL, text);
+}
+
+// Export: alle Daten als JSON-Datei herunterladen.
+function datenExportieren() {
+  const daten = datenLaden();
+  const text = JSON.stringify(daten, null, 2); // schön eingerückt
+  const datei = new Blob([text], { type: "application/json" });
+
+  // Dateiname mit heutigem Datum, z. B. dienstbuch-backup-2026-12-18.json
+  const heute = new Date().toISOString().slice(0, 10);
+
+  // Ein unsichtbarer Link, den wir "anklicken", um den Download zu starten.
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(datei);
+  link.download = "dienstbuch-backup-" + heute + ".json";
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+// Import: eine JSON-Datei einlesen und als neue Daten speichern.
+function datenImportieren(datei) {
+  const leser = new FileReader();
+
+  leser.onload = function () {
+    try {
+      const daten = JSON.parse(leser.result);
+
+      // Kurze Prüfung, ob die Datei zu unserer App passt.
+      if (!Array.isArray(daten.mitglieder) || !Array.isArray(daten.dienste)) {
+        alert("Diese Datei ist kein gültiges Dienstbuch-Backup.");
+        return;
+      }
+
+      const ok = confirm(
+        "Achtung: Die aktuellen Daten werden durch das Backup ersetzt. Fortfahren?"
+      );
+      if (ok) {
+        datenSpeichern(daten);
+        alert("Backup wurde geladen.");
+        location.reload(); // Seite neu laden, damit die neuen Daten erscheinen
+      }
+    } catch (fehler) {
+      alert("Die Datei konnte nicht gelesen werden.");
+    }
+  };
+
+  leser.readAsText(datei);
+}

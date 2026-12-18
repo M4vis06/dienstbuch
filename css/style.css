@@ -1,0 +1,103 @@
+/*
+  style.css – das Aussehen der App.
+  Farben, Schriften, Abstände. Hier ändert sich nichts an den Daten.
+*/
+
+/* Farben an einer Stelle festlegen, damit man sie leicht ändern kann */
+:root {
+  --rot: #c0392b;
+  --rot-dunkel: #962d22;
+  --grau-hell: #f4f4f4;
+  --grau-rand: #dddddd;
+  --text: #222222;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--grau-hell);
+}
+
+/* Kopfzeile */
+.kopf {
+  background: var(--rot);
+  color: white;
+  padding: 1rem 1.5rem;
+}
+
+.kopf h1 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.5rem;
+}
+
+/* Navigation: drei Knöpfe nebeneinander */
+.navigation {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-knopf {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.nav-knopf:hover {
+  background: var(--rot-dunkel);
+}
+
+/* Der gerade gewählte Bereich wird weiß hinterlegt */
+.nav-knopf.aktiv {
+  background: white;
+  color: var(--rot);
+}
+
+/* Inhalt */
+main {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 0 1.5rem;
+}
+
+.bereich {
+  background: white;
+  border: 1px solid var(--grau-rand);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.bereich h2 {
+  margin-top: 0;
+  color: var(--rot);
+}
+
+/* Fußzeile mit Export/Import */
+.fuss {
+  max-width: 900px;
+  margin: 0 auto 2rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.fuss button,
+.knopf-label {
+  background: white;
+  border: 1px solid var(--grau-rand);
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.fuss button:hover,
+.knopf-label:hover {
+  border-color: var(--rot);
+}

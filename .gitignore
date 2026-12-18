@@ -1,0 +1,5 @@
+# Von macOS angelegte Dateien
+.DS_Store
+
+# Backups enthalten persönliche Daten der Kinder und gehören nicht ins Git
+*backup*.json

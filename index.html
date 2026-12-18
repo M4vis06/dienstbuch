@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  index.html – die Startseite der App.
+  Hier steht, WAS auf der Seite zu sehen ist (Überschriften, Knöpfe, Bereiche).
+  Wie es aussieht, steht in css/style.css.
+  Was passiert, wenn man klickt, steht in js/app.js und js/speicher.js.
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dienstbuch Jugendfeuerwehr</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Kopfzeile mit Titel und Navigation -->
+  <header class="kopf">
+    <h1>Dienstbuch Jugendfeuerwehr</h1>
+
+    <nav class="navigation">
+      <!-- data-bereich sagt dem JavaScript, welcher Bereich gezeigt werden soll -->
+      <button class="nav-knopf aktiv" data-bereich="mitglieder">Mitglieder</button>
+      <button class="nav-knopf" data-bereich="dienste">Dienste</button>
+      <button class="nav-knopf" data-bereich="auswertung">Auswertung</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Bereich 1: Mitglieder -->
+    <section id="mitglieder" class="bereich">
+      <h2>Mitglieder</h2>
+      <p>Hier verwalten wir später die Mitglieder der Jugendfeuerwehr.</p>
+    </section>
+
+    <!-- Bereich 2: Dienste -->
+    <section id="dienste" class="bereich" hidden>
+      <h2>Dienste</h2>
+      <p>Hier tragen wir später die Übungsdienste ins Dienstbuch ein.</p>
+    </section>
+
+    <!-- Bereich 3: Auswertung -->
+    <section id="auswertung" class="bereich" hidden>
+      <h2>Auswertung</h2>
+      <p>Hier sehen wir später, wer wie oft bei den Diensten war.</p>
+    </section>
+  </main>
+
+  <!-- Fußzeile mit Datensicherung -->
+  <footer class="fuss">
+    <span>Datensicherung:</span>
+    <button id="export-knopf">Backup speichern (Export)</button>
+    <label class="knopf-label">
+      Backup laden (Import)
+      <input type="file" id="import-datei" accept=".json,application/json" hidden>
+    </label>
+  </footer>
+
+  <!-- Die Skripte kommen ganz unten, damit die Seite schon geladen ist. -->
+  <!-- Reihenfolge ist wichtig: erst speicher.js, dann app.js -->
+  <script src="js/speicher.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/*
+  app.js – die Steuerung der App.
+  Hier steht, was passiert, wenn man auf die Knöpfe klickt.
+*/
+
+// Zeigt einen Bereich (z. B. "dienste") und versteckt die anderen.
+function bereichZeigen(name) {
+  // Alle Bereiche durchgehen: nur der gewählte bleibt sichtbar.
+  document.querySelectorAll(".bereich").forEach(function (bereich) {
+    bereich.hidden = bereich.id !== name;
+  });
+
+  // Den passenden Navigationsknopf hervorheben.
+  document.querySelectorAll(".nav-knopf").forEach(function (knopf) {
+    knopf.classList.toggle("aktiv", knopf.dataset.bereich === name);
+  });
+
+  // Merken, welcher Bereich offen war (für das nächste Öffnen).
+  localStorage.setItem("jf-letzter-bereich", name);
+}
+
+// Jedem Navigationsknopf sagen, was beim Klick passieren soll.
+document.querySelectorAll(".nav-knopf").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    bereichZeigen(knopf.dataset.bereich);
+  });
+});
+
+// Export-Knopf
+document.getElementById("export-knopf").addEventListener("click", datenExportieren);
+
+// Import: sobald eine Datei ausgewählt wurde, einlesen.
+document.getElementById("import-datei").addEventListener("change", function (ereignis) {
+  const datei = ereignis.target.files[0];
+  if (datei) {
+    datenImportieren(datei);
+  }
+  ereignis.target.value = ""; // damit man dieselbe Datei nochmal wählen kann
+});
+
+// Beim Start: den zuletzt geöffneten Bereich zeigen (sonst "mitglieder").
+bereichZeigen(localStorage.getItem("jf-letzter-bereich") || "mitglieder");
