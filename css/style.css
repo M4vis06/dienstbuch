@@ -1,28 +1,34 @@
 /*
-  style.css – das Aussehen der App.
+  style.css – das Aussehen der App (Dark Mode).
   Farben, Schriften, Abstände. Hier ändert sich nichts an den Daten.
 */
 
-/* Farben an einer Stelle festlegen, damit man sie leicht ändern kann */
+/* Alle Farben an einer Stelle. Wer eine Farbe ändern will, ändert sie nur hier. */
 :root {
-  --rot: #c0392b;
-  --rot-dunkel: #962d22;
-  --grau-hell: #f4f4f4;
-  --grau-rand: #dddddd;
-  --text: #222222;
+  --hintergrund: #121417;   /* Seitenhintergrund, fast schwarz */
+  --flaeche: #1c1f24;       /* Karten und Kästen */
+  --flaeche-hell: #262a31;  /* Eingabefelder, Tabellenkopf */
+  --rand: #343a43;          /* feine Linien */
+  --text: #e6e8eb;          /* normaler Text, hellgrau */
+  --text-leise: #9aa1ab;    /* Nebentext */
+  --rot: #e5534b;           /* Feuerwehrrot, etwas heller für dunklen Grund */
+  --rot-dunkel: #b8403a;
+
+  /* Sagt dem Browser: Eingabefelder, Kalender usw. bitte dunkel zeichnen */
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
   font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   color: var(--text);
-  background: var(--grau-hell);
+  background: var(--hintergrund);
 }
 
-/* Kopfzeile */
+/* ---------- Kopfzeile ---------- */
 .kopf {
-  background: var(--rot);
-  color: white;
+  background: var(--flaeche);
+  border-bottom: 3px solid var(--rot);
   padding: 1rem 1.5rem;
 }
 
@@ -39,8 +45,8 @@ body {
 
 .nav-knopf {
   background: transparent;
-  color: white;
-  border: 2px solid white;
+  color: var(--text);
+  border: 1px solid var(--rand);
   border-radius: 6px;
   padding: 0.5rem 1rem;
   font-size: 1rem;
@@ -48,16 +54,17 @@ body {
 }
 
 .nav-knopf:hover {
-  background: var(--rot-dunkel);
+  border-color: var(--rot);
 }
 
-/* Der gerade gewählte Bereich wird weiß hinterlegt */
+/* Der gerade gewählte Bereich ist rot hinterlegt */
 .nav-knopf.aktiv {
-  background: white;
-  color: var(--rot);
+  background: var(--rot);
+  border-color: var(--rot);
+  color: white;
 }
 
-/* Inhalt */
+/* ---------- Inhalt ---------- */
 main {
   max-width: 900px;
   margin: 1.5rem auto;
@@ -65,8 +72,8 @@ main {
 }
 
 .bereich {
-  background: white;
-  border: 1px solid var(--grau-rand);
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
   border-radius: 8px;
   padding: 1.5rem;
 }
@@ -76,7 +83,125 @@ main {
   color: var(--rot);
 }
 
-/* Fußzeile mit Export/Import */
+.bereich h3 {
+  margin: 1.5rem 0 0.75rem 0;
+  font-size: 1.1rem;
+}
+
+.leise {
+  color: var(--text-leise);
+}
+
+/* ---------- Formulare ---------- */
+.formular {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.formular label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--text-leise);
+}
+
+/* Bemerkung über die ganze Breite */
+.formular .ganze-breite {
+  grid-column: 1 / -1;
+}
+
+input,
+textarea,
+select {
+  background: var(--flaeche-hell);
+  color: var(--text);
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  padding: 0.5rem;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--rot);
+}
+
+.formular-knoepfe {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ---------- Knöpfe ---------- */
+button,
+.knopf-label {
+  background: var(--flaeche-hell);
+  color: var(--text);
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:hover,
+.knopf-label:hover {
+  border-color: var(--rot);
+}
+
+/* Hauptknopf, z. B. "Speichern" */
+.knopf-haupt {
+  background: var(--rot);
+  border-color: var(--rot);
+  color: white;
+}
+
+.knopf-haupt:hover {
+  background: var(--rot-dunkel);
+}
+
+/* Kleine Knöpfe in der Tabelle */
+.knopf-klein {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+/* ---------- Tabelle ---------- */
+.tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabelle th,
+.tabelle td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--rand);
+}
+
+.tabelle th {
+  background: var(--flaeche-hell);
+  color: var(--text-leise);
+  font-weight: 600;
+}
+
+.tabelle tr:hover td {
+  background: var(--flaeche-hell);
+}
+
+.tabelle .aktionen {
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* ---------- Fußzeile mit Export/Import ---------- */
 .fuss {
   max-width: 900px;
   margin: 0 auto 2rem auto;
@@ -85,19 +210,5 @@ main {
   align-items: center;
   gap: 0.5rem;
   flex-wrap: wrap;
-}
-
-.fuss button,
-.knopf-label {
-  background: white;
-  border: 1px solid var(--grau-rand);
-  border-radius: 6px;
-  padding: 0.4rem 0.8rem;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-
-.fuss button:hover,
-.knopf-label:hover {
-  border-color: var(--rot);
+  color: var(--text-leise);
 }

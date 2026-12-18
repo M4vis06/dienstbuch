@@ -30,7 +30,54 @@
     <!-- Bereich 1: Mitglieder -->
     <section id="mitglieder" class="bereich">
       <h2>Mitglieder</h2>
-      <p>Hier verwalten wir später die Mitglieder der Jugendfeuerwehr.</p>
+
+      <!-- Formular zum Anlegen und Bearbeiten -->
+      <h3 id="mitglied-formular-titel">Neues Mitglied</h3>
+      <form id="mitglied-formular" class="formular">
+        <!-- Verstecktes Feld: enthält die ID, wenn wir ein Mitglied bearbeiten -->
+        <input type="hidden" id="mitglied-id">
+
+        <label>Vorname *
+          <input type="text" id="mitglied-vorname" required>
+        </label>
+        <label>Nachname *
+          <input type="text" id="mitglied-nachname" required>
+        </label>
+        <label>Geburtsdatum
+          <input type="date" id="mitglied-geburtsdatum">
+        </label>
+        <label>Eintrittsdatum
+          <input type="date" id="mitglied-eintritt">
+        </label>
+        <label>Telefon (Eltern)
+          <input type="tel" id="mitglied-telefon">
+        </label>
+        <label class="ganze-breite">Bemerkung
+          <textarea id="mitglied-bemerkung" rows="2"></textarea>
+        </label>
+
+        <div class="formular-knoepfe">
+          <button type="submit" class="knopf-haupt">Speichern</button>
+          <button type="button" id="mitglied-abbrechen" hidden>Abbrechen</button>
+        </div>
+      </form>
+
+      <!-- Liste aller Mitglieder -->
+      <h3>Mitgliederliste (<span id="mitglieder-anzahl">0</span>)</h3>
+      <p id="mitglieder-leer" class="leise">Noch keine Mitglieder eingetragen.</p>
+      <table id="mitglieder-tabelle" class="tabelle" hidden>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Alter</th>
+            <th>Eintritt</th>
+            <th>Telefon</th>
+            <th></th>
+          </tr>
+        </thead>
+        <!-- Die Zeilen füllt js/mitglieder.js automatisch -->
+        <tbody id="mitglieder-zeilen"></tbody>
+      </table>
     </section>
 
     <!-- Bereich 2: Dienste -->
@@ -57,8 +104,9 @@
   </footer>
 
   <!-- Die Skripte kommen ganz unten, damit die Seite schon geladen ist. -->
-  <!-- Reihenfolge ist wichtig: erst speicher.js, dann app.js -->
+  <!-- Reihenfolge ist wichtig: erst speicher.js, dann mitglieder.js, dann app.js -->
   <script src="js/speicher.js"></script>
+  <script src="js/mitglieder.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
