@@ -53,6 +53,50 @@ function nachNameSortiert(personen) {
   });
 }
 
+/*
+  "Auswahl mit Sonstiges": eine Auswahlliste (<select>), bei der die
+  Möglichkeit "Sonstiges" ein zusätzliches Textfeld öffnet.
+  name ist der Anfang der ids, z. B. "dienst-ort". Dazu gehören:
+    dienst-ort                  die Auswahlliste
+    dienst-ort-sonstiges        das Textfeld
+    dienst-ort-sonstiges-feld   die Beschriftung um das Textfeld (zum Ein-/Ausblenden)
+*/
+
+// Blendet das Textfeld ein, wenn "Sonstiges" gewählt ist, sonst aus.
+function sonstigesUmschalten(name) {
+  const istSonstiges = feld(name).value === "Sonstiges";
+  feld(name + "-sonstiges-feld").hidden = !istSonstiges;
+}
+
+// Liest den Wert: bei "Sonstiges" den eingetippten Text (falls vorhanden).
+function auswahlWert(name) {
+  const text = feld(name + "-sonstiges").value.trim();
+  if (feld(name).value === "Sonstiges" && text) {
+    return text;
+  }
+  return feld(name).value;
+}
+
+// Setzt einen gespeicherten Wert zurück ins Formular.
+// Steht er nicht in der Liste (z. B. "Freibad"), wird "Sonstiges" gewählt
+// und der Text ins Textfeld geschrieben.
+function auswahlSetzen(name, wert) {
+  const auswahl = feld(name);
+  const moeglich = Array.from(auswahl.options).map(function (o) { return o.value; });
+
+  if (!wert) {
+    auswahl.selectedIndex = 0;            // nichts gespeichert: erste Möglichkeit
+    feld(name + "-sonstiges").value = "";
+  } else if (moeglich.includes(wert)) {
+    auswahl.value = wert;
+    feld(name + "-sonstiges").value = "";
+  } else {
+    auswahl.value = "Sonstiges";
+    feld(name + "-sonstiges").value = wert;
+  }
+  sonstigesUmschalten(name);
+}
+
 // Das heutige Datum als Text "2026-12-18", nach deutscher Uhrzeit.
 // (toISOString() würde die Weltzeit nehmen und kurz nach Mitternacht
 //  noch das Datum von gestern liefern.)

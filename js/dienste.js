@@ -193,6 +193,8 @@ function dienstFormularZuruecksetzen() {
   feld("dienst-datum").value = heuteAlsText();
   feld("dienst-formular-titel").textContent = "Neuer Dienst";
   feld("dienst-abbrechen").hidden = true;
+  sonstigesUmschalten("dienst-art"); // Textfelder für "Sonstiges" wieder ausblenden
+  sonstigesUmschalten("dienst-ort");
   ausbilderAuswahlAufbauen([]);
   anwesenheitAufbauen([]);
 }
@@ -206,9 +208,9 @@ function dienstBearbeiten(id) {
   feld("dienst-datum").value = d.datum;
   feld("dienst-beginn").value = d.beginn;
   feld("dienst-ende").value = d.ende;
-  feld("dienst-art").value = d.art;
+  auswahlSetzen("dienst-art", d.art);
   feld("dienst-thema").value = d.thema;
-  feld("dienst-ort").value = d.ort;
+  auswahlSetzen("dienst-ort", d.ort);
   ausbilderAuswahlAufbauen(ausbilderVonDienst(d));
   feld("dienst-bemerkung").value = d.bemerkung;
   anwesenheitAufbauen(d.anwesend);
@@ -254,9 +256,9 @@ feld("dienst-formular").addEventListener("submit", function (ereignis) {
     datum: feld("dienst-datum").value,
     beginn: feld("dienst-beginn").value,
     ende: feld("dienst-ende").value,
-    art: feld("dienst-art").value,
+    art: auswahlWert("dienst-art"),   // bei "Sonstiges" der eingetippte Text
     thema: feld("dienst-thema").value.trim(),
-    ort: feld("dienst-ort").value.trim(),
+    ort: auswahlWert("dienst-ort"),
     ausbilder: angehakteAusbilder(),
     bemerkung: feld("dienst-bemerkung").value.trim(),
     anwesend: angehakteIds().concat(alteGeloeschte)
@@ -279,6 +281,10 @@ feld("dienst-formular").addEventListener("submit", function (ereignis) {
 });
 
 feld("dienst-abbrechen").addEventListener("click", dienstFormularZuruecksetzen);
+
+// Wählt man bei Art oder Ort etwas anderes aus, Textfeld ein- oder ausblenden.
+feld("dienst-art").addEventListener("change", function () { sonstigesUmschalten("dienst-art"); });
+feld("dienst-ort").addEventListener("change", function () { sonstigesUmschalten("dienst-ort"); });
 
 feld("alle-anwesend").addEventListener("click", function () {
   document.querySelectorAll("#anwesenheit-liste input").forEach(function (k) { k.checked = true; });

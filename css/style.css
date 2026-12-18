@@ -18,6 +18,12 @@
   color-scheme: dark;
 }
 
+/* Alles mit dem Attribut "hidden" wirklich verstecken, auch wenn weiter
+   unten z. B. "display: flex" steht (das würde hidden sonst überstimmen). */
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;

@@ -76,11 +76,23 @@
             <option>Sonstiges</option>
           </select>
         </label>
+        <!-- Erscheint nur, wenn bei Art "Sonstiges" gewählt ist -->
+        <label id="dienst-art-sonstiges-feld" hidden>Welche Art?
+          <input type="text" id="dienst-art-sonstiges" placeholder="z. B. Kameradschaftsabend">
+        </label>
         <label class="ganze-breite">Thema *
           <input type="text" id="dienst-thema" required placeholder="z. B. Knoten und Stiche">
         </label>
         <label>Ort
-          <input type="text" id="dienst-ort" placeholder="z. B. Gerätehaus">
+          <select id="dienst-ort">
+            <option>Gerätehaus</option>
+            <option>Übungsplatz</option>
+            <option>Sonstiges</option>
+          </select>
+        </label>
+        <!-- Erscheint nur, wenn beim Ort "Sonstiges" gewählt ist -->
+        <label id="dienst-ort-sonstiges-feld" hidden>Welcher Ort?
+          <input type="text" id="dienst-ort-sonstiges" placeholder="z. B. Freibad">
         </label>
         <label class="ganze-breite">Bemerkung
           <textarea id="dienst-bemerkung" rows="2"></textarea>
