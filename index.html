@@ -33,16 +33,18 @@
     <section id="mitglieder" class="bereich">
       <h2>Mitglieder (<span id="mitglieder-anzahl">0</span>)</h2>
       <p id="mitglieder-leer" class="leise">Noch keine Mitglieder eingetragen. Mitglieder legst du in der Verwaltung an.</p>
+      <p id="mitglieder-tipp" class="leise" hidden>Klicke auf ein Mitglied, um sein Profil zu sehen.</p>
       <table id="mitglieder-tabelle" class="tabelle" hidden>
         <thead>
           <tr>
             <th>Name</th>
             <th>Alter</th>
-            <th>Eintritt</th>
+            <th>Abzeichen</th>
             <th>Telefon</th>
           </tr>
         </thead>
-        <!-- Die Zeilen füllt js/mitglieder.js automatisch -->
+        <!-- Die Zeilen füllt js/mitglieder.js automatisch.
+             Ein Klick auf eine Zeile klappt das Profil des Mitglieds auf. -->
         <tbody id="mitglieder-zeilen"></tbody>
       </table>
     </section>
@@ -210,6 +212,34 @@
         <label>Telefon (Eltern)
           <input type="tel" id="mitglied-telefon">
         </label>
+
+        <!-- Abzeichen: Datum, an dem es erworben wurde. Leer = noch nicht. -->
+        <h4 class="ganze-breite zwischentitel">Abzeichen <span class="leise">(Datum der Abnahme, leer lassen = noch nicht)</span></h4>
+        <label>Jugendflamme Stufe 1
+          <input type="date" id="mitglied-jf1">
+        </label>
+        <label>Jugendflamme Stufe 2
+          <input type="date" id="mitglied-jf2">
+        </label>
+        <label>Jugendflamme Stufe 3
+          <input type="date" id="mitglied-jf3">
+        </label>
+        <label>Leistungsspange
+          <input type="date" id="mitglied-leistungsspange">
+        </label>
+
+        <!-- Kleidergrößen als Text, weil es Zahlen (152) und Buchstaben (M) gibt -->
+        <h4 class="ganze-breite zwischentitel">Kleidergrößen</h4>
+        <label>Hose
+          <input type="text" id="mitglied-hose" placeholder="z. B. 152 oder M">
+        </label>
+        <label>Jacke
+          <input type="text" id="mitglied-jacke" placeholder="z. B. 158 oder L">
+        </label>
+        <label>Handschuhe
+          <input type="text" id="mitglied-handschuhe" placeholder="z. B. 7 oder S">
+        </label>
+
         <label class="ganze-breite">Bemerkung
           <textarea id="mitglied-bemerkung" rows="2"></textarea>
         </label>

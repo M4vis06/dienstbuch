@@ -10,8 +10,19 @@
     geburtsdatum: "2013-04-02",
     eintritt: "2022-09-01",
     telefon: "0170 1234567",
+    jf1: "2023-05-20",          // Jugendflamme Stufe 1, Datum der Abnahme
+    jf2: "",                    // leer = noch nicht erworben
+    jf3: "",
+    leistungsspange: "",
+    hose: "152",
+    jacke: "158",
+    handschuhe: "7",
     bemerkung: ""
   }
+
+  Ältere Mitglieder haben die Felder für Abzeichen und Größen noch nicht.
+  Deshalb steht unten oft  m.hose || ""  – das heißt: "m.hose, oder leer,
+  falls es das Feld nicht gibt".
 
   Hinweis zum Löschen: Ein gelöschtes Mitglied verschwindet nur aus der
   Mitgliederliste. In alten Diensten bleibt es als "gelöschtes Mitglied"
@@ -32,6 +43,59 @@ function alterBerechnen(geburtsdatum) {
   return alter;
 }
 
+// Die Abzeichen in Kurzform, z. B. "JF 1, JF 2, LS". Ohne Abzeichen: "–".
+function abzeichenKurz(m) {
+  const liste = [];
+  if (m.jf1) liste.push("JF 1");
+  if (m.jf2) liste.push("JF 2");
+  if (m.jf3) liste.push("JF 3");
+  if (m.leistungsspange) liste.push("LS");
+  return liste.length ? liste.join(", ") : "–";
+}
+
+// Baut die aufklappbare Profil-Zeile mit allen Angaben eines Mitglieds.
+function profilZeile(m) {
+  const zeile = document.createElement("tr");
+  zeile.className = "profil-zeile";
+  zeile.hidden = true; // erst beim Klick sichtbar
+
+  const zelle = document.createElement("td");
+  zelle.colSpan = 4; // über alle vier Spalten der Tabelle
+  zeile.appendChild(zelle);
+
+  // Jeder Eintrag: [Überschrift, Wert]
+  const angaben = [
+    ["Geburtsdatum", datumDeutsch(m.geburtsdatum)],
+    ["Eintritt", datumDeutsch(m.eintritt)],
+    ["Telefon (Eltern)", m.telefon],
+    ["Jugendflamme 1", datumDeutsch(m.jf1 || "")],
+    ["Jugendflamme 2", datumDeutsch(m.jf2 || "")],
+    ["Jugendflamme 3", datumDeutsch(m.jf3 || "")],
+    ["Leistungsspange", datumDeutsch(m.leistungsspange || "")],
+    ["Hose", m.hose || ""],
+    ["Jacke", m.jacke || ""],
+    ["Handschuhe", m.handschuhe || ""],
+    ["Bemerkung", m.bemerkung]
+  ];
+
+  const raster = document.createElement("div");
+  raster.className = "profil";
+  angaben.forEach(function (angabe) {
+    const kasten = document.createElement("div");
+    const titel = document.createElement("div");
+    titel.className = "profil-titel";
+    titel.textContent = angabe[0];
+    const wert = document.createElement("div");
+    wert.textContent = angabe[1] || "–";
+    kasten.appendChild(titel);
+    kasten.appendChild(wert);
+    raster.appendChild(kasten);
+  });
+  zelle.appendChild(raster);
+
+  return zeile;
+}
+
 // Zeichnet beide Mitglieder-Tabellen neu: die einfache Liste im Bereich
 // "Mitglieder" und die Liste mit Knöpfen in der Verwaltung.
 function mitgliederAnzeigen() {
@@ -40,6 +104,7 @@ function mitgliederAnzeigen() {
   feld("mitglieder-anzahl").textContent = liste.length;
   feld("mitglieder-leer").hidden = liste.length > 0;
   feld("mitglieder-tabelle").hidden = liste.length === 0;
+  feld("mitglieder-tipp").hidden = liste.length === 0;
   feld("verwaltung-mitglieder-tabelle").hidden = liste.length === 0;
 
   const ansicht = feld("mitglieder-zeilen");
@@ -51,8 +116,16 @@ function mitgliederAnzeigen() {
     const name = m.nachname + ", " + m.vorname;
     const alter = alterBerechnen(m.geburtsdatum);
 
-    // Nur zum Ansehen: ohne Knöpfe
-    ansicht.appendChild(tabellenZeile([name, alter, datumDeutsch(m.eintritt), m.telefon]));
+    // Nur zum Ansehen: ohne Knöpfe. Ein Klick klappt das Profil auf und zu.
+    const zeile = tabellenZeile([name, alter, abzeichenKurz(m), m.telefon]);
+    const profil = profilZeile(m);
+    zeile.className = "klickbar";
+    zeile.addEventListener("click", function () {
+      profil.hidden = !profil.hidden;
+      zeile.classList.toggle("offen", !profil.hidden);
+    });
+    ansicht.appendChild(zeile);
+    ansicht.appendChild(profil);
 
     // In der Verwaltung: mit Knöpfen zum Bearbeiten und Löschen
     verwaltung.appendChild(tabellenZeile([name, alter, m.telefon], [
@@ -81,6 +154,13 @@ function mitgliedBearbeiten(id) {
   feld("mitglied-geburtsdatum").value = m.geburtsdatum;
   feld("mitglied-eintritt").value = m.eintritt;
   feld("mitglied-telefon").value = m.telefon;
+  feld("mitglied-jf1").value = m.jf1 || "";
+  feld("mitglied-jf2").value = m.jf2 || "";
+  feld("mitglied-jf3").value = m.jf3 || "";
+  feld("mitglied-leistungsspange").value = m.leistungsspange || "";
+  feld("mitglied-hose").value = m.hose || "";
+  feld("mitglied-jacke").value = m.jacke || "";
+  feld("mitglied-handschuhe").value = m.handschuhe || "";
   feld("mitglied-bemerkung").value = m.bemerkung;
 
   feld("mitglied-formular-titel").textContent = "Mitglied bearbeiten";
@@ -121,6 +201,13 @@ feld("mitglied-formular").addEventListener("submit", function (ereignis) {
     geburtsdatum: feld("mitglied-geburtsdatum").value,
     eintritt: feld("mitglied-eintritt").value,
     telefon: feld("mitglied-telefon").value.trim(),
+    jf1: feld("mitglied-jf1").value,
+    jf2: feld("mitglied-jf2").value,
+    jf3: feld("mitglied-jf3").value,
+    leistungsspange: feld("mitglied-leistungsspange").value,
+    hose: feld("mitglied-hose").value.trim(),
+    jacke: feld("mitglied-jacke").value.trim(),
+    handschuhe: feld("mitglied-handschuhe").value.trim(),
     bemerkung: feld("mitglied-bemerkung").value.trim()
   };
 

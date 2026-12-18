@@ -243,6 +243,46 @@ button:hover,
   text-align: right;
 }
 
+/* ---------- Mitgliederprofil ---------- */
+
+/* Zwischenüberschriften im Formular (Abzeichen, Kleidergrößen) */
+.zwischentitel {
+  margin: 0.75rem 0 0 0;
+  font-size: 0.95rem;
+}
+
+.zwischentitel .leise {
+  font-weight: normal;
+  font-size: 0.8rem;
+}
+
+/* Zeilen, die man anklicken kann, zeigen eine Hand als Mauszeiger */
+.tabelle tr.klickbar {
+  cursor: pointer;
+}
+
+/* Die aufgeklappte Zeile bekommt links einen roten Strich */
+.tabelle tr.offen td:first-child {
+  box-shadow: inset 3px 0 0 var(--rot);
+}
+
+/* Das Profil selbst: Angaben in mehreren Spalten */
+.tabelle .profil-zeile td {
+  background: var(--flaeche-hell);
+}
+
+.profil {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem 1rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.profil-titel {
+  font-size: 0.8rem;
+  color: var(--text-leise);
+}
+
 /* ---------- Auswertung ---------- */
 
 /* Die Jahresauswahl rechts neben der Überschrift */
